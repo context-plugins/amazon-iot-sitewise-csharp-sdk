@@ -11,6 +11,7 @@ Accessor: `client.AccessPolicies` · Source: `src/AmazonIotSitewise/Api/AccessPo
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateAccessPolicy(CreateAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateAccessPolicyResponse`
+- **Result**: `Task<ApiResult<CreateAccessPolicyResponse, CreateAccessPolicyError>> CreateAccessPolicyAsResult(CreateAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateAccessPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.AccessPolicies` · Source: `src/AmazonIotSitewise/Api/AccessPo
   - required: `AccessPolicyId`
 - **Query params (wire ← C#)**: `clientToken` ← `ClientToken`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteAccessPolicyError>> DeleteAccessPolicyAsResult(DeleteAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAccessPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.AccessPolicies` · Source: `src/AmazonIotSitewise/Api/AccessPo
 - **Signature**: `DescribeAccessPolicy(DescribeAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccessPolicyId`
 - **Returns**: `DescribeAccessPolicyResponse`
+- **Result**: `Task<ApiResult<DescribeAccessPolicyResponse, DescribeAccessPolicyError>> DescribeAccessPolicyAsResult(DescribeAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAccessPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -70,6 +73,7 @@ Accessor: `client.AccessPolicies` · Source: `src/AmazonIotSitewise/Api/AccessPo
 - **Signature**: `ListAccessPolicies(ListAccessPoliciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `identityType` ← `IdentityType`, `identityId` ← `IdentityId`, `resourceType` ← `ResourceType`, `resourceId` ← `ResourceId`, `iamArn` ← `IamArn`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListAccessPoliciesResponse`
+- **Result**: `Task<ApiResult<ListAccessPoliciesResponse, ListAccessPoliciesError>> ListAccessPoliciesAsResult(ListAccessPoliciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAccessPoliciesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -90,6 +94,7 @@ Accessor: `client.AccessPolicies` · Source: `src/AmazonIotSitewise/Api/AccessPo
 - **Signature**: `UpdateAccessPolicy(UpdateAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccessPolicyId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateAccessPolicyError>> UpdateAccessPolicyAsResult(UpdateAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAccessPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

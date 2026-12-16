@@ -12,6 +12,7 @@ Accessor: `client.DataSegments` · Source: `src/AmazonIotSitewise/Api/DataSegmen
 - **Signature**: `BatchAssociateDataSegmentsToDataset(BatchAssociateDataSegmentsToDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DatasetId`
 - **Returns**: `BatchAssociateDataSegmentsToDatasetResponse`
+- **Result**: `Task<ApiResult<BatchAssociateDataSegmentsToDatasetResponse, BatchAssociateDataSegmentsToDatasetError>> BatchAssociateDataSegmentsToDatasetAsResult(BatchAssociateDataSegmentsToDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchAssociateDataSegmentsToDatasetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.DataSegments` · Source: `src/AmazonIotSitewise/Api/DataSegmen
 - **Signature**: `BatchDeleteDatasetDataSegments(BatchDeleteDatasetDataSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DatasetId`
 - **Returns**: `BatchDeleteDatasetDataSegmentsResponse`
+- **Result**: `Task<ApiResult<BatchDeleteDatasetDataSegmentsResponse, BatchDeleteDatasetDataSegmentsError>> BatchDeleteDatasetDataSegmentsAsResult(BatchDeleteDatasetDataSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchDeleteDatasetDataSegmentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +57,7 @@ Accessor: `client.DataSegments` · Source: `src/AmazonIotSitewise/Api/DataSegmen
 - **Signature**: `BatchDisassociateDataSegmentsFromDataset(BatchDisassociateDataSegmentsFromDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DatasetId`
 - **Returns**: `BatchDisassociateDataSegmentsFromDatasetResponse`
+- **Result**: `Task<ApiResult<BatchDisassociateDataSegmentsFromDatasetResponse, BatchDisassociateDataSegmentsFromDatasetError>> BatchDisassociateDataSegmentsFromDatasetAsResult(BatchDisassociateDataSegmentsFromDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchDisassociateDataSegmentsFromDatasetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +80,7 @@ Accessor: `client.DataSegments` · Source: `src/AmazonIotSitewise/Api/DataSegmen
   - required: `DatasetId`, `WorkspaceName`
 - **Query params (wire ← C#)**: `workspaceName` ← `WorkspaceName`, `datasetVersion` ← `DatasetVersion`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListDatasetDataSegmentsResponse`
+- **Result**: `Task<ApiResult<ListDatasetDataSegmentsResponse, ListDatasetDataSegmentsError>> ListDatasetDataSegmentsAsResult(ListDatasetDataSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDatasetDataSegmentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

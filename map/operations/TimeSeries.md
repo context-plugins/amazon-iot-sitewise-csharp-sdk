@@ -13,6 +13,7 @@ Accessor: `client.TimeSeries` · Source: `src/AmazonIotSitewise/Api/TimeSeries.c
   - required: `Alias`, `AssetId`, `PropertyId`
 - **Query params (wire ← C#)**: `alias` ← `Alias`, `assetId` ← `AssetId`, `propertyId` ← `PropertyId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, AssociateTimeSeriesToAssetPropertyError>> AssociateTimeSeriesToAssetPropertyAsResult(AssociateTimeSeriesToAssetPropertyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateTimeSeriesToAssetPropertyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.TimeSeries` · Source: `src/AmazonIotSitewise/Api/TimeSeries.c
 - **Signature**: `DeleteTimeSeries(DeleteTimeSeriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `alias` ← `Alias`, `assetId` ← `AssetId`, `propertyId` ← `PropertyId`, `workspaceName` ← `WorkspaceName`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteTimeSeriesError>> DeleteTimeSeriesAsResult(DeleteTimeSeriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteTimeSeriesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.TimeSeries` · Source: `src/AmazonIotSitewise/Api/TimeSeries.c
 - **Signature**: `DescribeTimeSeries(DescribeTimeSeriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `alias` ← `Alias`, `assetId` ← `AssetId`, `propertyId` ← `PropertyId`, `workspaceName` ← `WorkspaceName`
 - **Returns**: `DescribeTimeSeriesResponse`
+- **Result**: `Task<ApiResult<DescribeTimeSeriesResponse, DescribeTimeSeriesError>> DescribeTimeSeriesAsResult(DescribeTimeSeriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeTimeSeriesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,6 +76,7 @@ Accessor: `client.TimeSeries` · Source: `src/AmazonIotSitewise/Api/TimeSeries.c
   - required: `Alias`, `AssetId`, `PropertyId`
 - **Query params (wire ← C#)**: `alias` ← `Alias`, `assetId` ← `AssetId`, `propertyId` ← `PropertyId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DisassociateTimeSeriesFromAssetPropertyError>> DisassociateTimeSeriesFromAssetPropertyAsResult(DisassociateTimeSeriesFromAssetPropertyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateTimeSeriesFromAssetPropertyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -93,6 +97,7 @@ Accessor: `client.TimeSeries` · Source: `src/AmazonIotSitewise/Api/TimeSeries.c
 - **Signature**: `ListTimeSeries(ListTimeSeriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `assetId` ← `AssetId`, `aliasPrefix` ← `AliasPrefix`, `timeSeriesType` ← `TimeSeriesType`, `workspaceName` ← `WorkspaceName`
 - **Returns**: `ListTimeSeriesResponse`
+- **Result**: `Task<ApiResult<ListTimeSeriesResponse, ListTimeSeriesError>> ListTimeSeriesAsResult(ListTimeSeriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTimeSeriesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

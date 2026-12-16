@@ -40,8 +40,9 @@ public record EnrichmentJobSummary
     /// <summary>
     /// The type of enrichment job. Currently EVENT_DETECTION is the only supported type.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("jobType")]
-    public string JobType { get; } = "EVENT_DETECTION";
+    public string JobType { get; private init; } = "EVENT_DETECTION";
 
     /// <summary>
     /// The dataset being enriched. Useful for filtering and identifying jobs without fetching the full configuration. This allows you to quickly find all jobs related to a specific dataset.

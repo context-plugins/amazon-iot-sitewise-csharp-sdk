@@ -11,6 +11,7 @@ Accessor: `client.Properties` · Source: `src/AmazonIotSitewise/Api/Properties.c
 - **Auth**: `options.Sigv4`
 - **Signature**: `BatchGetAssetPropertyAggregates(BatchGetAssetPropertyAggregatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchGetAssetPropertyAggregatesResponse`
+- **Result**: `Task<ApiResult<BatchGetAssetPropertyAggregatesResponse, BatchGetAssetPropertyAggregatesError>> BatchGetAssetPropertyAggregatesAsResult(BatchGetAssetPropertyAggregatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetAssetPropertyAggregatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Properties` · Source: `src/AmazonIotSitewise/Api/Properties.c
 - **Auth**: `options.Sigv4`
 - **Signature**: `BatchGetAssetPropertyValue(BatchGetAssetPropertyValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchGetAssetPropertyValueResponse`
+- **Result**: `Task<ApiResult<BatchGetAssetPropertyValueResponse, BatchGetAssetPropertyValueError>> BatchGetAssetPropertyValueAsResult(BatchGetAssetPropertyValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetAssetPropertyValueError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,6 +51,7 @@ Accessor: `client.Properties` · Source: `src/AmazonIotSitewise/Api/Properties.c
 - **Auth**: `options.Sigv4`
 - **Signature**: `BatchGetAssetPropertyValueHistory(BatchGetAssetPropertyValueHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchGetAssetPropertyValueHistoryResponse`
+- **Result**: `Task<ApiResult<BatchGetAssetPropertyValueHistoryResponse, BatchGetAssetPropertyValueHistoryError>> BatchGetAssetPropertyValueHistoryAsResult(BatchGetAssetPropertyValueHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetAssetPropertyValueHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -68,6 +71,7 @@ Accessor: `client.Properties` · Source: `src/AmazonIotSitewise/Api/Properties.c
 - **Auth**: `options.Sigv4`
 - **Signature**: `BatchPutAssetPropertyValue(BatchPutAssetPropertyValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `BatchPutAssetPropertyValueResponse`
+- **Result**: `Task<ApiResult<BatchPutAssetPropertyValueResponse, BatchPutAssetPropertyValueError>> BatchPutAssetPropertyValueAsResult(BatchPutAssetPropertyValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchPutAssetPropertyValueError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -91,6 +95,7 @@ Accessor: `client.Properties` · Source: `src/AmazonIotSitewise/Api/Properties.c
 - **Signature**: `DescribeAssetProperty2(DescribeAssetProperty2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssetId`, `PropertyId`
 - **Returns**: `DescribeAssetPropertyResponse`
+- **Result**: `Task<ApiResult<DescribeAssetPropertyResponse, DescribeAssetProperty2Error>> DescribeAssetProperty2AsResult(DescribeAssetProperty2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAssetProperty2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -111,6 +116,7 @@ Accessor: `client.Properties` · Source: `src/AmazonIotSitewise/Api/Properties.c
   - required: `AggregateTypes`, `Resolution`, `StartDate`, `EndDate`
 - **Query params (wire ← C#)**: `aggregateTypes` ← `AggregateTypes`, `resolution` ← `Resolution`, `startDate` ← `StartDate`, `endDate` ← `EndDate`, `assetId` ← `AssetId`, `propertyId` ← `PropertyId`, `propertyAlias` ← `PropertyAlias`, `qualities` ← `Qualities`, `timeOrdering` ← `TimeOrdering`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `GetAssetPropertyAggregatesResponse`
+- **Result**: `Task<ApiResult<GetAssetPropertyAggregatesResponse, GetAssetPropertyAggregatesError>> GetAssetPropertyAggregatesAsResult(GetAssetPropertyAggregatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAssetPropertyAggregatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -134,6 +140,7 @@ Accessor: `client.Properties` · Source: `src/AmazonIotSitewise/Api/Properties.c
 - **Signature**: `GetAssetPropertyValue(GetAssetPropertyValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `assetId` ← `AssetId`, `propertyId` ← `PropertyId`, `propertyAlias` ← `PropertyAlias`
 - **Returns**: `GetAssetPropertyValueResponse`
+- **Result**: `Task<ApiResult<GetAssetPropertyValueResponse, GetAssetPropertyValueError>> GetAssetPropertyValueAsResult(GetAssetPropertyValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAssetPropertyValueError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -154,6 +161,7 @@ Accessor: `client.Properties` · Source: `src/AmazonIotSitewise/Api/Properties.c
 - **Signature**: `GetAssetPropertyValueHistory(GetAssetPropertyValueHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `assetId` ← `AssetId`, `propertyId` ← `PropertyId`, `propertyAlias` ← `PropertyAlias`, `startDate` ← `StartDate`, `endDate` ← `EndDate`, `qualities` ← `Qualities`, `timeOrdering` ← `TimeOrdering`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `GetAssetPropertyValueHistoryResponse`
+- **Result**: `Task<ApiResult<GetAssetPropertyValueHistoryResponse, GetAssetPropertyValueHistoryError>> GetAssetPropertyValueHistoryAsResult(GetAssetPropertyValueHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAssetPropertyValueHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -177,6 +185,7 @@ Accessor: `client.Properties` · Source: `src/AmazonIotSitewise/Api/Properties.c
   - required: `StartTimeInSeconds`, `EndTimeInSeconds`, `Quality`, `IntervalInSeconds`, `Type`
 - **Query params (wire ← C#)**: `startTimeInSeconds` ← `StartTimeInSeconds`, `endTimeInSeconds` ← `EndTimeInSeconds`, `quality` ← `Quality`, `intervalInSeconds` ← `IntervalInSeconds`, `type` ← `Type`, `assetId` ← `AssetId`, `propertyId` ← `PropertyId`, `propertyAlias` ← `PropertyAlias`, `startTimeOffsetInNanos` ← `StartTimeOffsetInNanos`, `endTimeOffsetInNanos` ← `EndTimeOffsetInNanos`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `intervalWindowInSeconds` ← `IntervalWindowInSeconds`
 - **Returns**: `GetInterpolatedAssetPropertyValuesResponse`
+- **Result**: `Task<ApiResult<GetInterpolatedAssetPropertyValuesResponse, GetInterpolatedAssetPropertyValuesError>> GetInterpolatedAssetPropertyValuesAsResult(GetInterpolatedAssetPropertyValuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetInterpolatedAssetPropertyValuesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -199,6 +208,7 @@ Accessor: `client.Properties` · Source: `src/AmazonIotSitewise/Api/Properties.c
   - required: `AssetModelId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `filter` ← `Filter`, `assetModelVersion` ← `AssetModelVersion`
 - **Returns**: `ListAssetModelPropertiesResponse`
+- **Result**: `Task<ApiResult<ListAssetModelPropertiesResponse, ListAssetModelProperties2Error>> ListAssetModelProperties2AsResult(ListAssetModelProperties2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAssetModelProperties2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -220,6 +230,7 @@ Accessor: `client.Properties` · Source: `src/AmazonIotSitewise/Api/Properties.c
   - required: `AssetId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `filter` ← `Filter`
 - **Returns**: `ListAssetPropertiesResponse`
+- **Result**: `Task<ApiResult<ListAssetPropertiesResponse, ListAssetProperties2Error>> ListAssetProperties2AsResult(ListAssetProperties2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAssetProperties2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -240,6 +251,7 @@ Accessor: `client.Properties` · Source: `src/AmazonIotSitewise/Api/Properties.c
 - **Signature**: `UpdateAssetProperty2(UpdateAssetProperty2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssetId`, `PropertyId`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateAssetProperty2Error>> UpdateAssetProperty2AsResult(UpdateAssetProperty2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAssetProperty2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

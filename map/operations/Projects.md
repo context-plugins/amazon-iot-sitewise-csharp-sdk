@@ -12,6 +12,7 @@ Accessor: `client.Projects` · Source: `src/AmazonIotSitewise/Api/Projects.cs` �
 - **Signature**: `BatchAssociateProjectAssets2(BatchAssociateProjectAssets2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProjectId`
 - **Returns**: `BatchAssociateProjectAssetsResponse`
+- **Result**: `Task<ApiResult<BatchAssociateProjectAssetsResponse, BatchAssociateProjectAssets2Error>> BatchAssociateProjectAssets2AsResult(BatchAssociateProjectAssets2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchAssociateProjectAssets2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Projects` · Source: `src/AmazonIotSitewise/Api/Projects.cs` �
 - **Signature**: `BatchDisassociateProjectAssets2(BatchDisassociateProjectAssets2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProjectId`
 - **Returns**: `BatchDisassociateProjectAssetsResponse`
+- **Result**: `Task<ApiResult<BatchDisassociateProjectAssetsResponse, BatchDisassociateProjectAssets2Error>> BatchDisassociateProjectAssets2AsResult(BatchDisassociateProjectAssets2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchDisassociateProjectAssets2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.Projects` · Source: `src/AmazonIotSitewise/Api/Projects.cs` �
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateProject(CreateProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateProjectResponse`
+- **Result**: `Task<ApiResult<CreateProjectResponse, CreateProjectError>> CreateProjectAsResult(CreateProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateProjectError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -74,6 +77,7 @@ Accessor: `client.Projects` · Source: `src/AmazonIotSitewise/Api/Projects.cs` �
   - required: `ProjectId`
 - **Query params (wire ← C#)**: `clientToken` ← `ClientToken`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteProjectError>> DeleteProjectAsResult(DeleteProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteProjectError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -92,6 +96,7 @@ Accessor: `client.Projects` · Source: `src/AmazonIotSitewise/Api/Projects.cs` �
 - **Signature**: `DescribeProject(DescribeProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProjectId`
 - **Returns**: `DescribeProjectResponse`
+- **Result**: `Task<ApiResult<DescribeProjectResponse, DescribeProjectError>> DescribeProjectAsResult(DescribeProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeProjectError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -112,6 +117,7 @@ Accessor: `client.Projects` · Source: `src/AmazonIotSitewise/Api/Projects.cs` �
   - required: `ProjectId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListProjectAssetsResponse`
+- **Result**: `Task<ApiResult<ListProjectAssetsResponse, ListProjectAssets2Error>> ListProjectAssets2AsResult(ListProjectAssets2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListProjectAssets2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -131,6 +137,7 @@ Accessor: `client.Projects` · Source: `src/AmazonIotSitewise/Api/Projects.cs` �
   - required: `PortalId`
 - **Query params (wire ← C#)**: `portalId` ← `PortalId`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListProjectsResponse`
+- **Result**: `Task<ApiResult<ListProjectsResponse, ListProjectsError>> ListProjectsAsResult(ListProjectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListProjectsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -149,6 +156,7 @@ Accessor: `client.Projects` · Source: `src/AmazonIotSitewise/Api/Projects.cs` �
 - **Signature**: `UpdateProject(UpdateProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProjectId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateProjectError>> UpdateProjectAsResult(UpdateProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateProjectError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -11,6 +11,7 @@ Accessor: `client.Jobs` · Source: `src/AmazonIotSitewise/Api/Jobs.cs` · 3 oper
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateBulkImportJob(CreateBulkImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateBulkImportJobResponse`
+- **Result**: `Task<ApiResult<CreateBulkImportJobResponse, CreateBulkImportJobError>> CreateBulkImportJobAsResult(CreateBulkImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateBulkImportJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.Jobs` · Source: `src/AmazonIotSitewise/Api/Jobs.cs` · 3 oper
   - required: `JobId`
 - **Query params (wire ← C#)**: `workspaceName` ← `WorkspaceName`
 - **Returns**: `DescribeBulkImportJobResponse`
+- **Result**: `Task<ApiResult<DescribeBulkImportJobResponse, DescribeBulkImportJobError>> DescribeBulkImportJobAsResult(DescribeBulkImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeBulkImportJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.Jobs` · Source: `src/AmazonIotSitewise/Api/Jobs.cs` · 3 oper
 - **Signature**: `ListBulkImportJobs(ListBulkImportJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `filter` ← `Filter`, `workspaceName` ← `WorkspaceName`
 - **Returns**: `ListBulkImportJobsResponse`
+- **Result**: `Task<ApiResult<ListBulkImportJobsResponse, ListBulkImportJobsError>> ListBulkImportJobsAsResult(ListBulkImportJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListBulkImportJobsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

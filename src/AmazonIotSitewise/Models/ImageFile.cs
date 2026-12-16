@@ -19,8 +19,9 @@ public record ImageFile
     /// <summary>
     /// The file type of the image.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("type")]
-    public string Type { get; } = "PNG";
+    public string Type { get; private init; } = "PNG";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

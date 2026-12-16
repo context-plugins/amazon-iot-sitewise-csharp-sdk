@@ -13,6 +13,7 @@ Accessor: `client.AssetModelInterfaceRelationship` · Source: `src/AmazonIotSite
   - required: `AssetModelId`, `InterfaceAssetModelId`
 - **Query params (wire ← C#)**: `clientToken` ← `ClientToken`
 - **Returns**: `DeleteAssetModelInterfaceRelationshipResponse`
+- **Result**: `Task<ApiResult<DeleteAssetModelInterfaceRelationshipResponse, DeleteAssetModelInterfaceRelationshipError>> DeleteAssetModelInterfaceRelationshipAsResult(DeleteAssetModelInterfaceRelationshipRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAssetModelInterfaceRelationshipError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.AssetModelInterfaceRelationship` · Source: `src/AmazonIotSite
 - **Signature**: `DescribeAssetModelInterfaceRelationship(DescribeAssetModelInterfaceRelationshipRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssetModelId`, `InterfaceAssetModelId`
 - **Returns**: `DescribeAssetModelInterfaceRelationshipResponse`
+- **Result**: `Task<ApiResult<DescribeAssetModelInterfaceRelationshipResponse, DescribeAssetModelInterfaceRelationshipError>> DescribeAssetModelInterfaceRelationshipAsResult(DescribeAssetModelInterfaceRelationshipRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAssetModelInterfaceRelationshipError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.AssetModelInterfaceRelationship` · Source: `src/AmazonIotSite
 - **Signature**: `PutAssetModelInterfaceRelationship(PutAssetModelInterfaceRelationshipRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssetModelId`, `InterfaceAssetModelId`
 - **Returns**: `PutAssetModelInterfaceRelationshipResponse`
+- **Result**: `Task<ApiResult<PutAssetModelInterfaceRelationshipResponse, PutAssetModelInterfaceRelationshipError>> PutAssetModelInterfaceRelationshipAsResult(PutAssetModelInterfaceRelationshipRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutAssetModelInterfaceRelationshipError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

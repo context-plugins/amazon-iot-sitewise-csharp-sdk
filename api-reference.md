@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<CreateAccessPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicies.CreateAccessPolicyAsResult(new CreateAccessPolicyRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAccessPolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +91,8 @@ catch (ApiException<CreateAccessPolicyError> ex)
 **OnSuccess**: <code>[CreateAccessPolicyResponse](src/AmazonIotSitewise/Models/CreateAccessPolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CreateAccessPolicyError](src/AmazonIotSitewise/Errors/CreateAccessPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAccessPolicyResponse, CreateAccessPolicyError&gt;&gt; CreateAccessPolicyAsResult(CreateAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -118,6 +144,33 @@ catch (ApiException<DeleteAccessPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicies.DeleteAccessPolicyAsResult(new DeleteAccessPolicyRequest
+{
+    AccessPolicyId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -136,6 +189,8 @@ catch (ApiException<DeleteAccessPolicyError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DeleteAccessPolicyError](src/AmazonIotSitewise/Errors/DeleteAccessPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteAccessPolicyError&gt;&gt; DeleteAccessPolicyAsResult(DeleteAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -187,6 +242,33 @@ catch (ApiException<DescribeAccessPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicies.DescribeAccessPolicyAsResult(new DescribeAccessPolicyRequest
+{
+    AccessPolicyId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeAccessPolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -205,6 +287,8 @@ catch (ApiException<DescribeAccessPolicyError> ex)
 **OnSuccess**: <code>[DescribeAccessPolicyResponse](src/AmazonIotSitewise/Models/DescribeAccessPolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeAccessPolicyError](src/AmazonIotSitewise/Errors/DescribeAccessPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeAccessPolicyResponse, DescribeAccessPolicyError&gt;&gt; DescribeAccessPolicyAsResult(DescribeAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -253,6 +337,30 @@ catch (ApiException<ListAccessPoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicies.ListAccessPoliciesAsResult(new ListAccessPoliciesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAccessPoliciesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -271,6 +379,8 @@ catch (ApiException<ListAccessPoliciesError> ex)
 **OnSuccess**: <code>[ListAccessPoliciesResponse](src/AmazonIotSitewise/Models/ListAccessPoliciesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListAccessPoliciesError](src/AmazonIotSitewise/Errors/ListAccessPoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAccessPoliciesResponse, ListAccessPoliciesError&gt;&gt; ListAccessPoliciesAsResult(ListAccessPoliciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -322,6 +432,33 @@ catch (ApiException<UpdateAccessPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicies.UpdateAccessPolicyAsResult(new UpdateAccessPolicyRequest
+{
+    AccessPolicyId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -340,6 +477,8 @@ catch (ApiException<UpdateAccessPolicyError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[UpdateAccessPolicyError](src/AmazonIotSitewise/Errors/UpdateAccessPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateAccessPolicyError&gt;&gt; UpdateAccessPolicyAsResult(UpdateAccessPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -392,6 +531,33 @@ catch (ApiException<DescribeActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Actions.DescribeActionAsResult(new DescribeActionRequest
+{
+    ActionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeActionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -410,6 +576,8 @@ catch (ApiException<DescribeActionError> ex)
 **OnSuccess**: <code>[DescribeActionResponse](src/AmazonIotSitewise/Models/DescribeActionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeActionError](src/AmazonIotSitewise/Errors/DescribeActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeActionResponse, DescribeActionError&gt;&gt; DescribeActionAsResult(DescribeActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -458,6 +626,30 @@ catch (ApiException<ExecuteActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Actions.ExecuteActionAsResult(new ExecuteActionRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ExecuteActionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -476,6 +668,8 @@ catch (ApiException<ExecuteActionError> ex)
 **OnSuccess**: <code>[ExecuteActionResponse](src/AmazonIotSitewise/Models/ExecuteActionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ExecuteActionError](src/AmazonIotSitewise/Errors/ExecuteActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ExecuteActionResponse, ExecuteActionError&gt;&gt; ExecuteActionAsResult(ExecuteActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -528,6 +722,34 @@ catch (ApiException<ListActionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Actions.ListActionsAsResult(new ListActionsRequest
+{
+    TargetResourceType = TargetResourceType.Asset,
+    TargetResourceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListActionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -546,6 +768,8 @@ catch (ApiException<ListActionsError> ex)
 **OnSuccess**: <code>[ListActionsResponse](src/AmazonIotSitewise/Models/ListActionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListActionsError](src/AmazonIotSitewise/Errors/ListActionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListActionsResponse, ListActionsError&gt;&gt; ListActionsAsResult(ListActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -598,6 +822,30 @@ catch (ApiException<CreateApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.CreateApplicationAsResult(new CreateApplicationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateApplicationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -616,6 +864,8 @@ catch (ApiException<CreateApplicationError> ex)
 **OnSuccess**: <code>[CreateApplicationResponse](src/AmazonIotSitewise/Models/CreateApplicationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CreateApplicationError](src/AmazonIotSitewise/Errors/CreateApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateApplicationResponse, CreateApplicationError&gt;&gt; CreateApplicationAsResult(CreateApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -668,6 +918,34 @@ catch (ApiException<DeleteApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.DeleteApplicationAsResult(new DeleteApplicationRequest
+{
+    WorkspaceName = "some example string",
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -686,6 +964,8 @@ catch (ApiException<DeleteApplicationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DeleteApplicationError](src/AmazonIotSitewise/Errors/DeleteApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteApplicationError&gt;&gt; DeleteApplicationAsResult(DeleteApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -738,6 +1018,34 @@ catch (ApiException<DescribeApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.DescribeApplicationAsResult(new DescribeApplicationRequest
+{
+    WorkspaceName = "some example string",
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeApplicationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -756,6 +1064,8 @@ catch (ApiException<DescribeApplicationError> ex)
 **OnSuccess**: <code>[DescribeApplicationResponse](src/AmazonIotSitewise/Models/DescribeApplicationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeApplicationError](src/AmazonIotSitewise/Errors/DescribeApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeApplicationResponse, DescribeApplicationError&gt;&gt; DescribeApplicationAsResult(DescribeApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -804,6 +1114,30 @@ catch (ApiException<ListApplicationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.ListApplicationsAsResult(new ListApplicationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListApplicationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -822,6 +1156,8 @@ catch (ApiException<ListApplicationsError> ex)
 **OnSuccess**: <code>[ListApplicationsResponse](src/AmazonIotSitewise/Models/ListApplicationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListApplicationsError](src/AmazonIotSitewise/Errors/ListApplicationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListApplicationsResponse, ListApplicationsError&gt;&gt; ListApplicationsAsResult(ListApplicationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -879,6 +1215,35 @@ catch (ApiException<DeleteAssetModelInterfaceRelationshipError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssetModelInterfaceRelationship.DeleteAssetModelInterfaceRelationshipAsResult(
+    new DeleteAssetModelInterfaceRelationshipRequest
+    {
+        AssetModelId = "some example string",
+        InterfaceAssetModelId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteAssetModelInterfaceRelationshipResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -897,6 +1262,8 @@ catch (ApiException<DeleteAssetModelInterfaceRelationshipError> ex)
 **OnSuccess**: <code>[DeleteAssetModelInterfaceRelationshipResponse](src/AmazonIotSitewise/Models/DeleteAssetModelInterfaceRelationshipResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DeleteAssetModelInterfaceRelationshipError](src/AmazonIotSitewise/Errors/DeleteAssetModelInterfaceRelationshipError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteAssetModelInterfaceRelationshipResponse, DeleteAssetModelInterfaceRelationshipError&gt;&gt; DeleteAssetModelInterfaceRelationshipAsResult(DeleteAssetModelInterfaceRelationshipRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -950,6 +1317,35 @@ catch (ApiException<DescribeAssetModelInterfaceRelationshipError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssetModelInterfaceRelationship.DescribeAssetModelInterfaceRelationshipAsResult(
+    new DescribeAssetModelInterfaceRelationshipRequest
+    {
+        AssetModelId = "some example string",
+        InterfaceAssetModelId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeAssetModelInterfaceRelationshipResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -968,6 +1364,8 @@ catch (ApiException<DescribeAssetModelInterfaceRelationshipError> ex)
 **OnSuccess**: <code>[DescribeAssetModelInterfaceRelationshipResponse](src/AmazonIotSitewise/Models/DescribeAssetModelInterfaceRelationshipResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeAssetModelInterfaceRelationshipError](src/AmazonIotSitewise/Errors/DescribeAssetModelInterfaceRelationshipError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeAssetModelInterfaceRelationshipResponse, DescribeAssetModelInterfaceRelationshipError&gt;&gt; DescribeAssetModelInterfaceRelationshipAsResult(DescribeAssetModelInterfaceRelationshipRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1021,6 +1419,35 @@ catch (ApiException<PutAssetModelInterfaceRelationshipError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssetModelInterfaceRelationship.PutAssetModelInterfaceRelationshipAsResult(
+    new PutAssetModelInterfaceRelationshipRequest
+    {
+        AssetModelId = "some example string",
+        InterfaceAssetModelId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutAssetModelInterfaceRelationshipResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1039,6 +1466,8 @@ catch (ApiException<PutAssetModelInterfaceRelationshipError> ex)
 **OnSuccess**: <code>[PutAssetModelInterfaceRelationshipResponse](src/AmazonIotSitewise/Models/PutAssetModelInterfaceRelationshipResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[PutAssetModelInterfaceRelationshipError](src/AmazonIotSitewise/Errors/PutAssetModelInterfaceRelationshipError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutAssetModelInterfaceRelationshipResponse, PutAssetModelInterfaceRelationshipError&gt;&gt; PutAssetModelInterfaceRelationshipAsResult(PutAssetModelInterfaceRelationshipRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1091,6 +1520,30 @@ catch (ApiException<CreateAssetModelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssetModels.CreateAssetModelAsResult(new CreateAssetModelRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAssetModelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1109,6 +1562,8 @@ catch (ApiException<CreateAssetModelError> ex)
 **OnSuccess**: <code>[CreateAssetModelResponse](src/AmazonIotSitewise/Models/CreateAssetModelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CreateAssetModelError](src/AmazonIotSitewise/Errors/CreateAssetModelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAssetModelResponse, CreateAssetModelError&gt;&gt; CreateAssetModelAsResult(CreateAssetModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1160,6 +1615,33 @@ catch (ApiException<DeleteAssetModelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssetModels.DeleteAssetModelAsResult(new DeleteAssetModelRequest
+{
+    AssetModelId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteAssetModelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1178,6 +1660,8 @@ catch (ApiException<DeleteAssetModelError> ex)
 **OnSuccess**: <code>[DeleteAssetModelResponse](src/AmazonIotSitewise/Models/DeleteAssetModelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DeleteAssetModelError](src/AmazonIotSitewise/Errors/DeleteAssetModelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteAssetModelResponse, DeleteAssetModelError&gt;&gt; DeleteAssetModelAsResult(DeleteAssetModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1229,6 +1713,33 @@ catch (ApiException<DescribeAssetModelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssetModels.DescribeAssetModelAsResult(new DescribeAssetModelRequest
+{
+    AssetModelId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeAssetModelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1247,6 +1758,8 @@ catch (ApiException<DescribeAssetModelError> ex)
 **OnSuccess**: <code>[DescribeAssetModelResponse](src/AmazonIotSitewise/Models/DescribeAssetModelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeAssetModelError](src/AmazonIotSitewise/Errors/DescribeAssetModelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeAssetModelResponse, DescribeAssetModelError&gt;&gt; DescribeAssetModelAsResult(DescribeAssetModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1298,6 +1811,33 @@ catch (ApiException<ListAssetModelPropertiesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssetModels.ListAssetModelPropertiesAsResult(new ListAssetModelPropertiesRequest
+{
+    AssetModelId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssetModelPropertiesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1316,6 +1856,8 @@ catch (ApiException<ListAssetModelPropertiesError> ex)
 **OnSuccess**: <code>[ListAssetModelPropertiesResponse](src/AmazonIotSitewise/Models/ListAssetModelPropertiesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListAssetModelPropertiesError](src/AmazonIotSitewise/Errors/ListAssetModelPropertiesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssetModelPropertiesResponse, ListAssetModelPropertiesError&gt;&gt; ListAssetModelPropertiesAsResult(ListAssetModelPropertiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1364,6 +1906,30 @@ catch (ApiException<ListAssetModelsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssetModels.ListAssetModelsAsResult(new ListAssetModelsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssetModelsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1382,6 +1948,8 @@ catch (ApiException<ListAssetModelsError> ex)
 **OnSuccess**: <code>[ListAssetModelsResponse](src/AmazonIotSitewise/Models/ListAssetModelsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListAssetModelsError](src/AmazonIotSitewise/Errors/ListAssetModelsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssetModelsResponse, ListAssetModelsError&gt;&gt; ListAssetModelsAsResult(ListAssetModelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1433,6 +2001,33 @@ catch (ApiException<ListInterfaceRelationshipsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssetModels.ListInterfaceRelationshipsAsResult(new ListInterfaceRelationshipsRequest
+{
+    InterfaceAssetModelId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListInterfaceRelationshipsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1451,6 +2046,8 @@ catch (ApiException<ListInterfaceRelationshipsError> ex)
 **OnSuccess**: <code>[ListInterfaceRelationshipsResponse](src/AmazonIotSitewise/Models/ListInterfaceRelationshipsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListInterfaceRelationshipsError](src/AmazonIotSitewise/Errors/ListInterfaceRelationshipsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListInterfaceRelationshipsResponse, ListInterfaceRelationshipsError&gt;&gt; ListInterfaceRelationshipsAsResult(ListInterfaceRelationshipsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1502,6 +2099,33 @@ catch (ApiException<UpdateAssetModelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AssetModels.UpdateAssetModelAsResult(new UpdateAssetModelRequest
+{
+    AssetModelId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAssetModelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1520,6 +2144,8 @@ catch (ApiException<UpdateAssetModelError> ex)
 **OnSuccess**: <code>[UpdateAssetModelResponse](src/AmazonIotSitewise/Models/UpdateAssetModelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[UpdateAssetModelError](src/AmazonIotSitewise/Errors/UpdateAssetModelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAssetModelResponse, UpdateAssetModelError&gt;&gt; UpdateAssetModelAsResult(UpdateAssetModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1572,6 +2198,33 @@ catch (ApiException<AssociateAssetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.AssociateAssetsAsResult(new AssociateAssetsRequest
+{
+    AssetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1590,6 +2243,8 @@ catch (ApiException<AssociateAssetsError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[AssociateAssetsError](src/AmazonIotSitewise/Errors/AssociateAssetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, AssociateAssetsError&gt;&gt; AssociateAssetsAsResult(AssociateAssetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1641,6 +2296,33 @@ catch (ApiException<BatchAssociateProjectAssetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.BatchAssociateProjectAssetsAsResult(new BatchAssociateProjectAssetsRequest
+{
+    ProjectId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchAssociateProjectAssetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1659,6 +2341,8 @@ catch (ApiException<BatchAssociateProjectAssetsError> ex)
 **OnSuccess**: <code>[BatchAssociateProjectAssetsResponse](src/AmazonIotSitewise/Models/BatchAssociateProjectAssetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[BatchAssociateProjectAssetsError](src/AmazonIotSitewise/Errors/BatchAssociateProjectAssetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchAssociateProjectAssetsResponse, BatchAssociateProjectAssetsError&gt;&gt; BatchAssociateProjectAssetsAsResult(BatchAssociateProjectAssetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1710,6 +2394,33 @@ catch (ApiException<BatchDisassociateProjectAssetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.BatchDisassociateProjectAssetsAsResult(new BatchDisassociateProjectAssetsRequest
+{
+    ProjectId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchDisassociateProjectAssetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1728,6 +2439,8 @@ catch (ApiException<BatchDisassociateProjectAssetsError> ex)
 **OnSuccess**: <code>[BatchDisassociateProjectAssetsResponse](src/AmazonIotSitewise/Models/BatchDisassociateProjectAssetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[BatchDisassociateProjectAssetsError](src/AmazonIotSitewise/Errors/BatchDisassociateProjectAssetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchDisassociateProjectAssetsResponse, BatchDisassociateProjectAssetsError&gt;&gt; BatchDisassociateProjectAssetsAsResult(BatchDisassociateProjectAssetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1776,6 +2489,30 @@ catch (ApiException<CreateAssetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.CreateAssetAsResult(new CreateAssetRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAssetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1794,6 +2531,8 @@ catch (ApiException<CreateAssetError> ex)
 **OnSuccess**: <code>[CreateAssetResponse](src/AmazonIotSitewise/Models/CreateAssetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CreateAssetError](src/AmazonIotSitewise/Errors/CreateAssetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAssetResponse, CreateAssetError&gt;&gt; CreateAssetAsResult(CreateAssetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1842,6 +2581,30 @@ catch (ApiException<DeleteAssetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.DeleteAssetAsResult(new DeleteAssetRequest { AssetId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteAssetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1860,6 +2623,8 @@ catch (ApiException<DeleteAssetError> ex)
 **OnSuccess**: <code>[DeleteAssetResponse](src/AmazonIotSitewise/Models/DeleteAssetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DeleteAssetError](src/AmazonIotSitewise/Errors/DeleteAssetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteAssetResponse, DeleteAssetError&gt;&gt; DeleteAssetAsResult(DeleteAssetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1908,6 +2673,30 @@ catch (ApiException<DescribeAssetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.DescribeAssetAsResult(new DescribeAssetRequest { AssetId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeAssetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1926,6 +2715,8 @@ catch (ApiException<DescribeAssetError> ex)
 **OnSuccess**: <code>[DescribeAssetResponse](src/AmazonIotSitewise/Models/DescribeAssetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeAssetError](src/AmazonIotSitewise/Errors/DescribeAssetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeAssetResponse, DescribeAssetError&gt;&gt; DescribeAssetAsResult(DescribeAssetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1978,6 +2769,34 @@ catch (ApiException<DescribeAssetPropertyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.DescribeAssetPropertyAsResult(new DescribeAssetPropertyRequest
+{
+    AssetId = "some example string",
+    PropertyId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeAssetPropertyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1996,6 +2815,8 @@ catch (ApiException<DescribeAssetPropertyError> ex)
 **OnSuccess**: <code>[DescribeAssetPropertyResponse](src/AmazonIotSitewise/Models/DescribeAssetPropertyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeAssetPropertyError](src/AmazonIotSitewise/Errors/DescribeAssetPropertyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeAssetPropertyResponse, DescribeAssetPropertyError&gt;&gt; DescribeAssetPropertyAsResult(DescribeAssetPropertyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2047,6 +2868,33 @@ catch (ApiException<DisassociateAssetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.DisassociateAssetsAsResult(new DisassociateAssetsRequest
+{
+    AssetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2065,6 +2913,8 @@ catch (ApiException<DisassociateAssetsError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DisassociateAssetsError](src/AmazonIotSitewise/Errors/DisassociateAssetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DisassociateAssetsError&gt;&gt; DisassociateAssetsAsResult(DisassociateAssetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2116,6 +2966,33 @@ catch (ApiException<ListAssetPropertiesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.ListAssetPropertiesAsResult(new ListAssetPropertiesRequest
+{
+    AssetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssetPropertiesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2134,6 +3011,8 @@ catch (ApiException<ListAssetPropertiesError> ex)
 **OnSuccess**: <code>[ListAssetPropertiesResponse](src/AmazonIotSitewise/Models/ListAssetPropertiesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListAssetPropertiesError](src/AmazonIotSitewise/Errors/ListAssetPropertiesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssetPropertiesResponse, ListAssetPropertiesError&gt;&gt; ListAssetPropertiesAsResult(ListAssetPropertiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2186,6 +3065,34 @@ catch (ApiException<ListAssetRelationshipsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.ListAssetRelationshipsAsResult(new ListAssetRelationshipsRequest
+{
+    AssetId = "some example string",
+    TraversalType = TraversalType.PathToRoot,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssetRelationshipsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2204,6 +3111,8 @@ catch (ApiException<ListAssetRelationshipsError> ex)
 **OnSuccess**: <code>[ListAssetRelationshipsResponse](src/AmazonIotSitewise/Models/ListAssetRelationshipsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListAssetRelationshipsError](src/AmazonIotSitewise/Errors/ListAssetRelationshipsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssetRelationshipsResponse, ListAssetRelationshipsError&gt;&gt; ListAssetRelationshipsAsResult(ListAssetRelationshipsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2252,6 +3161,30 @@ catch (ApiException<ListAssetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.ListAssetsAsResult(new ListAssetsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2270,6 +3203,8 @@ catch (ApiException<ListAssetsError> ex)
 **OnSuccess**: <code>[ListAssetsResponse](src/AmazonIotSitewise/Models/ListAssetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListAssetsError](src/AmazonIotSitewise/Errors/ListAssetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssetsResponse, ListAssetsError&gt;&gt; ListAssetsAsResult(ListAssetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2321,6 +3256,33 @@ catch (ApiException<ListAssociatedAssetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.ListAssociatedAssetsAsResult(new ListAssociatedAssetsRequest
+{
+    AssetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssociatedAssetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2339,6 +3301,8 @@ catch (ApiException<ListAssociatedAssetsError> ex)
 **OnSuccess**: <code>[ListAssociatedAssetsResponse](src/AmazonIotSitewise/Models/ListAssociatedAssetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListAssociatedAssetsError](src/AmazonIotSitewise/Errors/ListAssociatedAssetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssociatedAssetsResponse, ListAssociatedAssetsError&gt;&gt; ListAssociatedAssetsAsResult(ListAssociatedAssetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2390,6 +3354,33 @@ catch (ApiException<ListProjectAssetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.ListProjectAssetsAsResult(new ListProjectAssetsRequest
+{
+    ProjectId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListProjectAssetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2408,6 +3399,8 @@ catch (ApiException<ListProjectAssetsError> ex)
 **OnSuccess**: <code>[ListProjectAssetsResponse](src/AmazonIotSitewise/Models/ListProjectAssetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListProjectAssetsError](src/AmazonIotSitewise/Errors/ListProjectAssetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListProjectAssetsResponse, ListProjectAssetsError&gt;&gt; ListProjectAssetsAsResult(ListProjectAssetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2456,6 +3449,30 @@ catch (ApiException<UpdateAssetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.UpdateAssetAsResult(new UpdateAssetRequest { AssetId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAssetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2474,6 +3491,8 @@ catch (ApiException<UpdateAssetError> ex)
 **OnSuccess**: <code>[UpdateAssetResponse](src/AmazonIotSitewise/Models/UpdateAssetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[UpdateAssetError](src/AmazonIotSitewise/Errors/UpdateAssetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAssetResponse, UpdateAssetError&gt;&gt; UpdateAssetAsResult(UpdateAssetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2526,6 +3545,34 @@ catch (ApiException<UpdateAssetPropertyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assets.UpdateAssetPropertyAsResult(new UpdateAssetPropertyRequest
+{
+    AssetId = "some example string",
+    PropertyId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2544,6 +3591,8 @@ catch (ApiException<UpdateAssetPropertyError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[UpdateAssetPropertyError](src/AmazonIotSitewise/Errors/UpdateAssetPropertyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateAssetPropertyError&gt;&gt; UpdateAssetPropertyAsResult(UpdateAssetPropertyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2600,6 +3649,34 @@ catch (ApiException<CancelEnrichmentJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cancel.CancelEnrichmentJobAsResult(new CancelEnrichmentJobRequest
+{
+    WorkspaceName = "some example string",
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CancelEnrichmentJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2618,6 +3695,8 @@ catch (ApiException<CancelEnrichmentJobError> ex)
 **OnSuccess**: <code>[CancelEnrichmentJobResponse](src/AmazonIotSitewise/Models/CancelEnrichmentJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CancelEnrichmentJobError](src/AmazonIotSitewise/Errors/CancelEnrichmentJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CancelEnrichmentJobResponse, CancelEnrichmentJobError&gt;&gt; CancelEnrichmentJobAsResult(CancelEnrichmentJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2671,6 +3750,35 @@ catch (ApiException<CancelPipelineExecutionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cancel.CancelPipelineExecutionAsResult(new CancelPipelineExecutionRequest
+{
+    WorkspaceName = "some example string",
+    PipelineName = "some example string",
+    PipelineExecutionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CancelPipelineExecutionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2689,6 +3797,8 @@ catch (ApiException<CancelPipelineExecutionError> ex)
 **OnSuccess**: <code>[CancelPipelineExecutionResponse](src/AmazonIotSitewise/Models/CancelPipelineExecutionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CancelPipelineExecutionError](src/AmazonIotSitewise/Errors/CancelPipelineExecutionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CancelPipelineExecutionResponse, CancelPipelineExecutionError&gt;&gt; CancelPipelineExecutionAsResult(CancelPipelineExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2741,6 +3851,34 @@ catch (ApiException<CancelQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Cancel.CancelQueryAsResult(new CancelQueryRequest
+{
+    WorkspaceName = "some example string",
+    QueryId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CancelQueryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2759,6 +3897,8 @@ catch (ApiException<CancelQueryError> ex)
 **OnSuccess**: <code>[CancelQueryResponse](src/AmazonIotSitewise/Models/CancelQueryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CancelQueryError](src/AmazonIotSitewise/Errors/CancelQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CancelQueryResponse, CancelQueryError&gt;&gt; CancelQueryAsResult(CancelQueryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2814,6 +3954,31 @@ catch (ApiException<CreateAssetModelCompositeModelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CompositeModels.CreateAssetModelCompositeModelAsResult(
+    new CreateAssetModelCompositeModelRequest { AssetModelId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAssetModelCompositeModelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2832,6 +3997,8 @@ catch (ApiException<CreateAssetModelCompositeModelError> ex)
 **OnSuccess**: <code>[CreateAssetModelCompositeModelResponse](src/AmazonIotSitewise/Models/CreateAssetModelCompositeModelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CreateAssetModelCompositeModelError](src/AmazonIotSitewise/Errors/CreateAssetModelCompositeModelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAssetModelCompositeModelResponse, CreateAssetModelCompositeModelError&gt;&gt; CreateAssetModelCompositeModelAsResult(CreateAssetModelCompositeModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2884,6 +4051,35 @@ catch (ApiException<DeleteAssetModelCompositeModelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CompositeModels.DeleteAssetModelCompositeModelAsResult(
+    new DeleteAssetModelCompositeModelRequest
+    {
+        AssetModelId = "some example string",
+        AssetModelCompositeModelId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteAssetModelCompositeModelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2902,6 +4098,8 @@ catch (ApiException<DeleteAssetModelCompositeModelError> ex)
 **OnSuccess**: <code>[DeleteAssetModelCompositeModelResponse](src/AmazonIotSitewise/Models/DeleteAssetModelCompositeModelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DeleteAssetModelCompositeModelError](src/AmazonIotSitewise/Errors/DeleteAssetModelCompositeModelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteAssetModelCompositeModelResponse, DeleteAssetModelCompositeModelError&gt;&gt; DeleteAssetModelCompositeModelAsResult(DeleteAssetModelCompositeModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2954,6 +4152,34 @@ catch (ApiException<DescribeAssetCompositeModelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CompositeModels.DescribeAssetCompositeModelAsResult(new DescribeAssetCompositeModelRequest
+{
+    AssetId = "some example string",
+    AssetCompositeModelId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeAssetCompositeModelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2972,6 +4198,8 @@ catch (ApiException<DescribeAssetCompositeModelError> ex)
 **OnSuccess**: <code>[DescribeAssetCompositeModelResponse](src/AmazonIotSitewise/Models/DescribeAssetCompositeModelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeAssetCompositeModelError](src/AmazonIotSitewise/Errors/DescribeAssetCompositeModelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeAssetCompositeModelResponse, DescribeAssetCompositeModelError&gt;&gt; DescribeAssetCompositeModelAsResult(DescribeAssetCompositeModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3025,6 +4253,35 @@ catch (ApiException<DescribeAssetModelCompositeModelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CompositeModels.DescribeAssetModelCompositeModelAsResult(
+    new DescribeAssetModelCompositeModelRequest
+    {
+        AssetModelId = "some example string",
+        AssetModelCompositeModelId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeAssetModelCompositeModelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3043,6 +4300,8 @@ catch (ApiException<DescribeAssetModelCompositeModelError> ex)
 **OnSuccess**: <code>[DescribeAssetModelCompositeModelResponse](src/AmazonIotSitewise/Models/DescribeAssetModelCompositeModelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeAssetModelCompositeModelError](src/AmazonIotSitewise/Errors/DescribeAssetModelCompositeModelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeAssetModelCompositeModelResponse, DescribeAssetModelCompositeModelError&gt;&gt; DescribeAssetModelCompositeModelAsResult(DescribeAssetModelCompositeModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3094,6 +4353,33 @@ catch (ApiException<ListAssetModelCompositeModelsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CompositeModels.ListAssetModelCompositeModelsAsResult(new ListAssetModelCompositeModelsRequest
+{
+    AssetModelId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssetModelCompositeModelsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3112,6 +4398,8 @@ catch (ApiException<ListAssetModelCompositeModelsError> ex)
 **OnSuccess**: <code>[ListAssetModelCompositeModelsResponse](src/AmazonIotSitewise/Models/ListAssetModelCompositeModelsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListAssetModelCompositeModelsError](src/AmazonIotSitewise/Errors/ListAssetModelCompositeModelsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssetModelCompositeModelsResponse, ListAssetModelCompositeModelsError&gt;&gt; ListAssetModelCompositeModelsAsResult(ListAssetModelCompositeModelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3164,6 +4452,35 @@ catch (ApiException<UpdateAssetModelCompositeModelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CompositeModels.UpdateAssetModelCompositeModelAsResult(
+    new UpdateAssetModelCompositeModelRequest
+    {
+        AssetModelId = "some example string",
+        AssetModelCompositeModelId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAssetModelCompositeModelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3182,6 +4499,8 @@ catch (ApiException<UpdateAssetModelCompositeModelError> ex)
 **OnSuccess**: <code>[UpdateAssetModelCompositeModelResponse](src/AmazonIotSitewise/Models/UpdateAssetModelCompositeModelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[UpdateAssetModelCompositeModelError](src/AmazonIotSitewise/Errors/UpdateAssetModelCompositeModelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAssetModelCompositeModelResponse, UpdateAssetModelCompositeModelError&gt;&gt; UpdateAssetModelCompositeModelAsResult(UpdateAssetModelCompositeModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3234,6 +4553,30 @@ catch (ApiException<CreateComputationModelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComputationModels.CreateComputationModelAsResult(new CreateComputationModelRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateComputationModelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3252,6 +4595,8 @@ catch (ApiException<CreateComputationModelError> ex)
 **OnSuccess**: <code>[CreateComputationModelResponse](src/AmazonIotSitewise/Models/CreateComputationModelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CreateComputationModelError](src/AmazonIotSitewise/Errors/CreateComputationModelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateComputationModelResponse, CreateComputationModelError&gt;&gt; CreateComputationModelAsResult(CreateComputationModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3303,6 +4648,33 @@ catch (ApiException<DeleteComputationModelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComputationModels.DeleteComputationModelAsResult(new DeleteComputationModelRequest
+{
+    ComputationModelId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteComputationModelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3321,6 +4693,8 @@ catch (ApiException<DeleteComputationModelError> ex)
 **OnSuccess**: <code>[DeleteComputationModelResponse](src/AmazonIotSitewise/Models/DeleteComputationModelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DeleteComputationModelError](src/AmazonIotSitewise/Errors/DeleteComputationModelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteComputationModelResponse, DeleteComputationModelError&gt;&gt; DeleteComputationModelAsResult(DeleteComputationModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3372,6 +4746,33 @@ catch (ApiException<DescribeComputationModelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComputationModels.DescribeComputationModelAsResult(new DescribeComputationModelRequest
+{
+    ComputationModelId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeComputationModelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3390,6 +4791,8 @@ catch (ApiException<DescribeComputationModelError> ex)
 **OnSuccess**: <code>[DescribeComputationModelResponse](src/AmazonIotSitewise/Models/DescribeComputationModelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeComputationModelError](src/AmazonIotSitewise/Errors/DescribeComputationModelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeComputationModelResponse, DescribeComputationModelError&gt;&gt; DescribeComputationModelAsResult(DescribeComputationModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3439,6 +4842,31 @@ catch (ApiException<ListComputationModelDataBindingUsagesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComputationModels.ListComputationModelDataBindingUsagesAsResult(
+    new ListComputationModelDataBindingUsagesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListComputationModelDataBindingUsagesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3457,6 +4885,8 @@ catch (ApiException<ListComputationModelDataBindingUsagesError> ex)
 **OnSuccess**: <code>[ListComputationModelDataBindingUsagesResponse](src/AmazonIotSitewise/Models/ListComputationModelDataBindingUsagesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListComputationModelDataBindingUsagesError](src/AmazonIotSitewise/Errors/ListComputationModelDataBindingUsagesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListComputationModelDataBindingUsagesResponse, ListComputationModelDataBindingUsagesError&gt;&gt; ListComputationModelDataBindingUsagesAsResult(ListComputationModelDataBindingUsagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3505,6 +4935,30 @@ catch (ApiException<ListComputationModelsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComputationModels.ListComputationModelsAsResult(new ListComputationModelsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListComputationModelsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3523,6 +4977,8 @@ catch (ApiException<ListComputationModelsError> ex)
 **OnSuccess**: <code>[ListComputationModelsResponse](src/AmazonIotSitewise/Models/ListComputationModelsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListComputationModelsError](src/AmazonIotSitewise/Errors/ListComputationModelsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListComputationModelsResponse, ListComputationModelsError&gt;&gt; ListComputationModelsAsResult(ListComputationModelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3574,6 +5030,33 @@ catch (ApiException<UpdateComputationModelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ComputationModels.UpdateComputationModelAsResult(new UpdateComputationModelRequest
+{
+    ComputationModelId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateComputationModelResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3592,6 +5075,8 @@ catch (ApiException<UpdateComputationModelError> ex)
 **OnSuccess**: <code>[UpdateComputationModelResponse](src/AmazonIotSitewise/Models/UpdateComputationModelResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[UpdateComputationModelError](src/AmazonIotSitewise/Errors/UpdateComputationModelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateComputationModelResponse, UpdateComputationModelError&gt;&gt; UpdateComputationModelAsResult(UpdateComputationModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3644,6 +5129,30 @@ catch (ApiException<DescribeDefaultEncryptionConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConfigurationApi.DescribeDefaultEncryptionConfigurationAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDefaultEncryptionConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -3652,6 +5161,8 @@ catch (ApiException<DescribeDefaultEncryptionConfigurationError> ex)
 **OnSuccess**: <code>[DescribeDefaultEncryptionConfigurationResponse](src/AmazonIotSitewise/Models/DescribeDefaultEncryptionConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeDefaultEncryptionConfigurationError](src/AmazonIotSitewise/Errors/DescribeDefaultEncryptionConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDefaultEncryptionConfigurationResponse, DescribeDefaultEncryptionConfigurationError&gt;&gt; DescribeDefaultEncryptionConfigurationAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3700,6 +5211,30 @@ catch (ApiException<DescribeStorageConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConfigurationApi.DescribeStorageConfigurationAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeStorageConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -3708,6 +5243,8 @@ catch (ApiException<DescribeStorageConfigurationError> ex)
 **OnSuccess**: <code>[DescribeStorageConfigurationResponse](src/AmazonIotSitewise/Models/DescribeStorageConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeStorageConfigurationError](src/AmazonIotSitewise/Errors/DescribeStorageConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeStorageConfigurationResponse, DescribeStorageConfigurationError&gt;&gt; DescribeStorageConfigurationAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3757,6 +5294,31 @@ catch (ApiException<PutDefaultEncryptionConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConfigurationApi.PutDefaultEncryptionConfigurationAsResult(
+    new PutDefaultEncryptionConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutDefaultEncryptionConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3775,6 +5337,8 @@ catch (ApiException<PutDefaultEncryptionConfigurationError> ex)
 **OnSuccess**: <code>[PutDefaultEncryptionConfigurationResponse](src/AmazonIotSitewise/Models/PutDefaultEncryptionConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[PutDefaultEncryptionConfigurationError](src/AmazonIotSitewise/Errors/PutDefaultEncryptionConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutDefaultEncryptionConfigurationResponse, PutDefaultEncryptionConfigurationError&gt;&gt; PutDefaultEncryptionConfigurationAsResult(PutDefaultEncryptionConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3823,6 +5387,30 @@ catch (ApiException<PutStorageConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ConfigurationApi.PutStorageConfigurationAsResult(new PutStorageConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutStorageConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3841,6 +5429,8 @@ catch (ApiException<PutStorageConfigurationError> ex)
 **OnSuccess**: <code>[PutStorageConfigurationResponse](src/AmazonIotSitewise/Models/PutStorageConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[PutStorageConfigurationError](src/AmazonIotSitewise/Errors/PutStorageConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutStorageConfigurationResponse, PutStorageConfigurationError&gt;&gt; PutStorageConfigurationAsResult(PutStorageConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3893,6 +5483,30 @@ catch (ApiException<CreateDashboardError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Dashboards.CreateDashboardAsResult(new CreateDashboardRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDashboardResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3911,6 +5525,8 @@ catch (ApiException<CreateDashboardError> ex)
 **OnSuccess**: <code>[CreateDashboardResponse](src/AmazonIotSitewise/Models/CreateDashboardResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CreateDashboardError](src/AmazonIotSitewise/Errors/CreateDashboardError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDashboardResponse, CreateDashboardError&gt;&gt; CreateDashboardAsResult(CreateDashboardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3962,6 +5578,33 @@ catch (ApiException<DeleteDashboardError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Dashboards.DeleteDashboardAsResult(new DeleteDashboardRequest
+{
+    DashboardId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3980,6 +5623,8 @@ catch (ApiException<DeleteDashboardError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DeleteDashboardError](src/AmazonIotSitewise/Errors/DeleteDashboardError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteDashboardError&gt;&gt; DeleteDashboardAsResult(DeleteDashboardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4031,6 +5676,33 @@ catch (ApiException<DescribeDashboardError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Dashboards.DescribeDashboardAsResult(new DescribeDashboardRequest
+{
+    DashboardId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDashboardResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4049,6 +5721,8 @@ catch (ApiException<DescribeDashboardError> ex)
 **OnSuccess**: <code>[DescribeDashboardResponse](src/AmazonIotSitewise/Models/DescribeDashboardResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeDashboardError](src/AmazonIotSitewise/Errors/DescribeDashboardError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDashboardResponse, DescribeDashboardError&gt;&gt; DescribeDashboardAsResult(DescribeDashboardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4100,6 +5774,33 @@ catch (ApiException<ListDashboardsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Dashboards.ListDashboardsAsResult(new ListDashboardsRequest
+{
+    ProjectId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDashboardsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4118,6 +5819,8 @@ catch (ApiException<ListDashboardsError> ex)
 **OnSuccess**: <code>[ListDashboardsResponse](src/AmazonIotSitewise/Models/ListDashboardsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListDashboardsError](src/AmazonIotSitewise/Errors/ListDashboardsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDashboardsResponse, ListDashboardsError&gt;&gt; ListDashboardsAsResult(ListDashboardsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4169,6 +5872,33 @@ catch (ApiException<UpdateDashboardError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Dashboards.UpdateDashboardAsResult(new UpdateDashboardRequest
+{
+    DashboardId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4187,6 +5917,8 @@ catch (ApiException<UpdateDashboardError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[UpdateDashboardError](src/AmazonIotSitewise/Errors/UpdateDashboardError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateDashboardError&gt;&gt; UpdateDashboardAsResult(UpdateDashboardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4240,6 +5972,31 @@ catch (ApiException<BatchAssociateDataSegmentsToDatasetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataSegments.BatchAssociateDataSegmentsToDatasetAsResult(
+    new BatchAssociateDataSegmentsToDatasetRequest { DatasetId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchAssociateDataSegmentsToDatasetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4258,6 +6015,8 @@ catch (ApiException<BatchAssociateDataSegmentsToDatasetError> ex)
 **OnSuccess**: <code>[BatchAssociateDataSegmentsToDatasetResponse](src/AmazonIotSitewise/Models/BatchAssociateDataSegmentsToDatasetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[BatchAssociateDataSegmentsToDatasetError](src/AmazonIotSitewise/Errors/BatchAssociateDataSegmentsToDatasetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchAssociateDataSegmentsToDatasetResponse, BatchAssociateDataSegmentsToDatasetError&gt;&gt; BatchAssociateDataSegmentsToDatasetAsResult(BatchAssociateDataSegmentsToDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4309,6 +6068,33 @@ catch (ApiException<BatchDeleteDatasetDataSegmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataSegments.BatchDeleteDatasetDataSegmentsAsResult(new BatchDeleteDatasetDataSegmentsRequest
+{
+    DatasetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchDeleteDatasetDataSegmentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4327,6 +6113,8 @@ catch (ApiException<BatchDeleteDatasetDataSegmentsError> ex)
 **OnSuccess**: <code>[BatchDeleteDatasetDataSegmentsResponse](src/AmazonIotSitewise/Models/BatchDeleteDatasetDataSegmentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[BatchDeleteDatasetDataSegmentsError](src/AmazonIotSitewise/Errors/BatchDeleteDatasetDataSegmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchDeleteDatasetDataSegmentsResponse, BatchDeleteDatasetDataSegmentsError&gt;&gt; BatchDeleteDatasetDataSegmentsAsResult(BatchDeleteDatasetDataSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4376,6 +6164,31 @@ catch (ApiException<BatchDisassociateDataSegmentsFromDatasetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataSegments.BatchDisassociateDataSegmentsFromDatasetAsResult(
+    new BatchDisassociateDataSegmentsFromDatasetRequest { DatasetId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchDisassociateDataSegmentsFromDatasetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4394,6 +6207,8 @@ catch (ApiException<BatchDisassociateDataSegmentsFromDatasetError> ex)
 **OnSuccess**: <code>[BatchDisassociateDataSegmentsFromDatasetResponse](src/AmazonIotSitewise/Models/BatchDisassociateDataSegmentsFromDatasetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[BatchDisassociateDataSegmentsFromDatasetError](src/AmazonIotSitewise/Errors/BatchDisassociateDataSegmentsFromDatasetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchDisassociateDataSegmentsFromDatasetResponse, BatchDisassociateDataSegmentsFromDatasetError&gt;&gt; BatchDisassociateDataSegmentsFromDatasetAsResult(BatchDisassociateDataSegmentsFromDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4446,6 +6261,34 @@ catch (ApiException<ListDatasetDataSegmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataSegments.ListDatasetDataSegmentsAsResult(new ListDatasetDataSegmentsRequest
+{
+    DatasetId = "some example string",
+    WorkspaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDatasetDataSegmentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4464,6 +6307,8 @@ catch (ApiException<ListDatasetDataSegmentsError> ex)
 **OnSuccess**: <code>[ListDatasetDataSegmentsResponse](src/AmazonIotSitewise/Models/ListDatasetDataSegmentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListDatasetDataSegmentsError](src/AmazonIotSitewise/Errors/ListDatasetDataSegmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDatasetDataSegmentsResponse, ListDatasetDataSegmentsError&gt;&gt; ListDatasetDataSegmentsAsResult(ListDatasetDataSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4519,6 +6364,33 @@ catch (ApiException<CreateDatasetExportJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DatasetExportJobs.CreateDatasetExportJobAsResult(new CreateDatasetExportJobRequest
+{
+    WorkspaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDatasetExportJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4537,6 +6409,8 @@ catch (ApiException<CreateDatasetExportJobError> ex)
 **OnSuccess**: <code>[CreateDatasetExportJobResponse](src/AmazonIotSitewise/Models/CreateDatasetExportJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CreateDatasetExportJobError](src/AmazonIotSitewise/Errors/CreateDatasetExportJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDatasetExportJobResponse, CreateDatasetExportJobError&gt;&gt; CreateDatasetExportJobAsResult(CreateDatasetExportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4589,6 +6463,34 @@ catch (ApiException<DescribeDatasetExportJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DatasetExportJobs.DescribeDatasetExportJobAsResult(new DescribeDatasetExportJobRequest
+{
+    WorkspaceName = "some example string",
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDatasetExportJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4607,6 +6509,8 @@ catch (ApiException<DescribeDatasetExportJobError> ex)
 **OnSuccess**: <code>[DescribeDatasetExportJobResponse](src/AmazonIotSitewise/Models/DescribeDatasetExportJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeDatasetExportJobError](src/AmazonIotSitewise/Errors/DescribeDatasetExportJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDatasetExportJobResponse, DescribeDatasetExportJobError&gt;&gt; DescribeDatasetExportJobAsResult(DescribeDatasetExportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4658,6 +6562,33 @@ catch (ApiException<ListDatasetExportJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DatasetExportJobs.ListDatasetExportJobsAsResult(new ListDatasetExportJobsRequest
+{
+    WorkspaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDatasetExportJobsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4676,6 +6607,8 @@ catch (ApiException<ListDatasetExportJobsError> ex)
 **OnSuccess**: <code>[ListDatasetExportJobsResponse](src/AmazonIotSitewise/Models/ListDatasetExportJobsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListDatasetExportJobsError](src/AmazonIotSitewise/Errors/ListDatasetExportJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDatasetExportJobsResponse, ListDatasetExportJobsError&gt;&gt; ListDatasetExportJobsAsResult(ListDatasetExportJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4728,6 +6661,30 @@ catch (ApiException<CreateDatasetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Datasets.CreateDatasetAsResult(new CreateDatasetRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDatasetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4746,6 +6703,8 @@ catch (ApiException<CreateDatasetError> ex)
 **OnSuccess**: <code>[CreateDatasetResponse](src/AmazonIotSitewise/Models/CreateDatasetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CreateDatasetError](src/AmazonIotSitewise/Errors/CreateDatasetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDatasetResponse, CreateDatasetError&gt;&gt; CreateDatasetAsResult(CreateDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4794,6 +6753,33 @@ catch (ApiException<DeleteDatasetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Datasets.DeleteDatasetAsResult(new DeleteDatasetRequest
+{
+    DatasetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteDatasetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4812,6 +6798,8 @@ catch (ApiException<DeleteDatasetError> ex)
 **OnSuccess**: <code>[DeleteDatasetResponse](src/AmazonIotSitewise/Models/DeleteDatasetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DeleteDatasetError](src/AmazonIotSitewise/Errors/DeleteDatasetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteDatasetResponse, DeleteDatasetError&gt;&gt; DeleteDatasetAsResult(DeleteDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4863,6 +6851,33 @@ catch (ApiException<DescribeDatasetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Datasets.DescribeDatasetAsResult(new DescribeDatasetRequest
+{
+    DatasetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDatasetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4881,6 +6896,8 @@ catch (ApiException<DescribeDatasetError> ex)
 **OnSuccess**: <code>[DescribeDatasetResponse](src/AmazonIotSitewise/Models/DescribeDatasetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeDatasetError](src/AmazonIotSitewise/Errors/DescribeDatasetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDatasetResponse, DescribeDatasetError&gt;&gt; DescribeDatasetAsResult(DescribeDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4932,6 +6949,33 @@ catch (ApiException<ListDatasetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Datasets.ListDatasetsAsResult(new ListDatasetsRequest
+{
+    SourceType = SourceTypeListDatasets.Kendra,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDatasetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4950,6 +6994,8 @@ catch (ApiException<ListDatasetsError> ex)
 **OnSuccess**: <code>[ListDatasetsResponse](src/AmazonIotSitewise/Models/ListDatasetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListDatasetsError](src/AmazonIotSitewise/Errors/ListDatasetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDatasetsResponse, ListDatasetsError&gt;&gt; ListDatasetsAsResult(ListDatasetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4998,6 +7044,33 @@ catch (ApiException<UpdateDatasetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Datasets.UpdateDatasetAsResult(new UpdateDatasetRequest
+{
+    DatasetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateDatasetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5016,6 +7089,8 @@ catch (ApiException<UpdateDatasetError> ex)
 **OnSuccess**: <code>[UpdateDatasetResponse](src/AmazonIotSitewise/Models/UpdateDatasetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[UpdateDatasetError](src/AmazonIotSitewise/Errors/UpdateDatasetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateDatasetResponse, UpdateDatasetError&gt;&gt; UpdateDatasetAsResult(UpdateDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5071,6 +7146,33 @@ catch (ApiException<CreateEnrichmentJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EnrichmentJobs.CreateEnrichmentJobAsResult(new CreateEnrichmentJobRequest
+{
+    WorkspaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateEnrichmentJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5089,6 +7191,8 @@ catch (ApiException<CreateEnrichmentJobError> ex)
 **OnSuccess**: <code>[CreateEnrichmentJobResponse](src/AmazonIotSitewise/Models/CreateEnrichmentJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CreateEnrichmentJobError](src/AmazonIotSitewise/Errors/CreateEnrichmentJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateEnrichmentJobResponse, CreateEnrichmentJobError&gt;&gt; CreateEnrichmentJobAsResult(CreateEnrichmentJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5141,6 +7245,34 @@ catch (ApiException<DescribeEnrichmentJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EnrichmentJobs.DescribeEnrichmentJobAsResult(new DescribeEnrichmentJobRequest
+{
+    WorkspaceName = "some example string",
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeEnrichmentJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5159,6 +7291,8 @@ catch (ApiException<DescribeEnrichmentJobError> ex)
 **OnSuccess**: <code>[DescribeEnrichmentJobResponse](src/AmazonIotSitewise/Models/DescribeEnrichmentJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeEnrichmentJobError](src/AmazonIotSitewise/Errors/DescribeEnrichmentJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeEnrichmentJobResponse, DescribeEnrichmentJobError&gt;&gt; DescribeEnrichmentJobAsResult(DescribeEnrichmentJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5210,6 +7344,33 @@ catch (ApiException<ListEnrichmentJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EnrichmentJobs.ListEnrichmentJobsAsResult(new ListEnrichmentJobsRequest
+{
+    WorkspaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListEnrichmentJobsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5228,6 +7389,8 @@ catch (ApiException<ListEnrichmentJobsError> ex)
 **OnSuccess**: <code>[ListEnrichmentJobsResponse](src/AmazonIotSitewise/Models/ListEnrichmentJobsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListEnrichmentJobsError](src/AmazonIotSitewise/Errors/ListEnrichmentJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListEnrichmentJobsResponse, ListEnrichmentJobsError&gt;&gt; ListEnrichmentJobsAsResult(ListEnrichmentJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5283,6 +7446,33 @@ catch (ApiException<DescribeExecutionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Executions.DescribeExecutionAsResult(new DescribeExecutionRequest
+{
+    ExecutionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeExecutionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5301,6 +7491,8 @@ catch (ApiException<DescribeExecutionError> ex)
 **OnSuccess**: <code>[DescribeExecutionResponse](src/AmazonIotSitewise/Models/DescribeExecutionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeExecutionError](src/AmazonIotSitewise/Errors/DescribeExecutionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeExecutionResponse, DescribeExecutionError&gt;&gt; DescribeExecutionAsResult(DescribeExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5354,6 +7546,35 @@ catch (ApiException<DescribePipelineExecutionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Executions.DescribePipelineExecutionAsResult(new DescribePipelineExecutionRequest
+{
+    WorkspaceName = "some example string",
+    PipelineName = "some example string",
+    PipelineExecutionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribePipelineExecutionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5372,6 +7593,8 @@ catch (ApiException<DescribePipelineExecutionError> ex)
 **OnSuccess**: <code>[DescribePipelineExecutionResponse](src/AmazonIotSitewise/Models/DescribePipelineExecutionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribePipelineExecutionError](src/AmazonIotSitewise/Errors/DescribePipelineExecutionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribePipelineExecutionResponse, DescribePipelineExecutionError&gt;&gt; DescribePipelineExecutionAsResult(DescribePipelineExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5424,6 +7647,34 @@ catch (ApiException<ListExecutionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Executions.ListExecutionsAsResult(new ListExecutionsRequest
+{
+    TargetResourceType = TargetResourceType.Asset,
+    TargetResourceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListExecutionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5442,6 +7693,8 @@ catch (ApiException<ListExecutionsError> ex)
 **OnSuccess**: <code>[ListExecutionsResponse](src/AmazonIotSitewise/Models/ListExecutionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListExecutionsError](src/AmazonIotSitewise/Errors/ListExecutionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListExecutionsResponse, ListExecutionsError&gt;&gt; ListExecutionsAsResult(ListExecutionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5494,6 +7747,34 @@ catch (ApiException<ListPipelineExecutionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Executions.ListPipelineExecutionsAsResult(new ListPipelineExecutionsRequest
+{
+    WorkspaceName = "some example string",
+    PipelineName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPipelineExecutionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5512,6 +7793,8 @@ catch (ApiException<ListPipelineExecutionsError> ex)
 **OnSuccess**: <code>[ListPipelineExecutionsResponse](src/AmazonIotSitewise/Models/ListPipelineExecutionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListPipelineExecutionsError](src/AmazonIotSitewise/Errors/ListPipelineExecutionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPipelineExecutionsResponse, ListPipelineExecutionsError&gt;&gt; ListPipelineExecutionsAsResult(ListPipelineExecutionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5564,6 +7847,34 @@ catch (ApiException<StartPipelineExecutionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Executions.StartPipelineExecutionAsResult(new StartPipelineExecutionRequest
+{
+    WorkspaceName = "some example string",
+    PipelineName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartPipelineExecutionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5582,6 +7893,8 @@ catch (ApiException<StartPipelineExecutionError> ex)
 **OnSuccess**: <code>[StartPipelineExecutionResponse](src/AmazonIotSitewise/Models/StartPipelineExecutionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[StartPipelineExecutionError](src/AmazonIotSitewise/Errors/StartPipelineExecutionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartPipelineExecutionResponse, StartPipelineExecutionError&gt;&gt; StartPipelineExecutionAsResult(StartPipelineExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5634,6 +7947,30 @@ catch (ApiException<CreateGatewayError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Gateways.CreateGatewayAsResult(new CreateGatewayRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateGatewayResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5652,6 +7989,8 @@ catch (ApiException<CreateGatewayError> ex)
 **OnSuccess**: <code>[CreateGatewayResponse](src/AmazonIotSitewise/Models/CreateGatewayResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CreateGatewayError](src/AmazonIotSitewise/Errors/CreateGatewayError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateGatewayResponse, CreateGatewayError&gt;&gt; CreateGatewayAsResult(CreateGatewayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5700,6 +8039,33 @@ catch (ApiException<DeleteGatewayError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Gateways.DeleteGatewayAsResult(new DeleteGatewayRequest
+{
+    GatewayId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5718,6 +8084,8 @@ catch (ApiException<DeleteGatewayError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DeleteGatewayError](src/AmazonIotSitewise/Errors/DeleteGatewayError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteGatewayError&gt;&gt; DeleteGatewayAsResult(DeleteGatewayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5769,6 +8137,33 @@ catch (ApiException<DescribeGatewayError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Gateways.DescribeGatewayAsResult(new DescribeGatewayRequest
+{
+    GatewayId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeGatewayResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5787,6 +8182,8 @@ catch (ApiException<DescribeGatewayError> ex)
 **OnSuccess**: <code>[DescribeGatewayResponse](src/AmazonIotSitewise/Models/DescribeGatewayResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeGatewayError](src/AmazonIotSitewise/Errors/DescribeGatewayError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeGatewayResponse, DescribeGatewayError&gt;&gt; DescribeGatewayAsResult(DescribeGatewayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5840,6 +8237,35 @@ catch (ApiException<DescribeGatewayCapabilityConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Gateways.DescribeGatewayCapabilityConfigurationAsResult(
+    new DescribeGatewayCapabilityConfigurationRequest
+    {
+        GatewayId = "some example string",
+        CapabilityNamespace = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeGatewayCapabilityConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5858,6 +8284,8 @@ catch (ApiException<DescribeGatewayCapabilityConfigurationError> ex)
 **OnSuccess**: <code>[DescribeGatewayCapabilityConfigurationResponse](src/AmazonIotSitewise/Models/DescribeGatewayCapabilityConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeGatewayCapabilityConfigurationError](src/AmazonIotSitewise/Errors/DescribeGatewayCapabilityConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeGatewayCapabilityConfigurationResponse, DescribeGatewayCapabilityConfigurationError&gt;&gt; DescribeGatewayCapabilityConfigurationAsResult(DescribeGatewayCapabilityConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5906,6 +8334,30 @@ catch (ApiException<ListGatewaysError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Gateways.ListGatewaysAsResult(new ListGatewaysRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListGatewaysResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5924,6 +8376,8 @@ catch (ApiException<ListGatewaysError> ex)
 **OnSuccess**: <code>[ListGatewaysResponse](src/AmazonIotSitewise/Models/ListGatewaysResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListGatewaysError](src/AmazonIotSitewise/Errors/ListGatewaysError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListGatewaysResponse, ListGatewaysError&gt;&gt; ListGatewaysAsResult(ListGatewaysRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5972,6 +8426,33 @@ catch (ApiException<UpdateGatewayError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Gateways.UpdateGatewayAsResult(new UpdateGatewayRequest
+{
+    GatewayId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5990,6 +8471,8 @@ catch (ApiException<UpdateGatewayError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[UpdateGatewayError](src/AmazonIotSitewise/Errors/UpdateGatewayError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateGatewayError&gt;&gt; UpdateGatewayAsResult(UpdateGatewayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6039,6 +8522,31 @@ catch (ApiException<UpdateGatewayCapabilityConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Gateways.UpdateGatewayCapabilityConfigurationAsResult(
+    new UpdateGatewayCapabilityConfigurationRequest { GatewayId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateGatewayCapabilityConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6057,6 +8565,8 @@ catch (ApiException<UpdateGatewayCapabilityConfigurationError> ex)
 **OnSuccess**: <code>[UpdateGatewayCapabilityConfigurationResponse](src/AmazonIotSitewise/Models/UpdateGatewayCapabilityConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[UpdateGatewayCapabilityConfigurationError](src/AmazonIotSitewise/Errors/UpdateGatewayCapabilityConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateGatewayCapabilityConfigurationResponse, UpdateGatewayCapabilityConfigurationError&gt;&gt; UpdateGatewayCapabilityConfigurationAsResult(UpdateGatewayCapabilityConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6109,6 +8619,30 @@ catch (ApiException<CreateBulkImportJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.CreateBulkImportJobAsResult(new CreateBulkImportJobRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateBulkImportJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6127,6 +8661,8 @@ catch (ApiException<CreateBulkImportJobError> ex)
 **OnSuccess**: <code>[CreateBulkImportJobResponse](src/AmazonIotSitewise/Models/CreateBulkImportJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CreateBulkImportJobError](src/AmazonIotSitewise/Errors/CreateBulkImportJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateBulkImportJobResponse, CreateBulkImportJobError&gt;&gt; CreateBulkImportJobAsResult(CreateBulkImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6178,6 +8714,33 @@ catch (ApiException<DescribeBulkImportJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.DescribeBulkImportJobAsResult(new DescribeBulkImportJobRequest
+{
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeBulkImportJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6196,6 +8759,8 @@ catch (ApiException<DescribeBulkImportJobError> ex)
 **OnSuccess**: <code>[DescribeBulkImportJobResponse](src/AmazonIotSitewise/Models/DescribeBulkImportJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeBulkImportJobError](src/AmazonIotSitewise/Errors/DescribeBulkImportJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeBulkImportJobResponse, DescribeBulkImportJobError&gt;&gt; DescribeBulkImportJobAsResult(DescribeBulkImportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6244,6 +8809,30 @@ catch (ApiException<ListBulkImportJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.ListBulkImportJobsAsResult(new ListBulkImportJobsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListBulkImportJobsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6262,6 +8851,8 @@ catch (ApiException<ListBulkImportJobsError> ex)
 **OnSuccess**: <code>[ListBulkImportJobsResponse](src/AmazonIotSitewise/Models/ListBulkImportJobsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListBulkImportJobsError](src/AmazonIotSitewise/Errors/ListBulkImportJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListBulkImportJobsResponse, ListBulkImportJobsError&gt;&gt; ListBulkImportJobsAsResult(ListBulkImportJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6314,6 +8905,30 @@ catch (ApiException<DescribeLoggingOptionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LoggingApi.DescribeLoggingOptionsAsResult(new DescribeLoggingOptionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeLoggingOptionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6332,6 +8947,8 @@ catch (ApiException<DescribeLoggingOptionsError> ex)
 **OnSuccess**: <code>[DescribeLoggingOptionsResponse](src/AmazonIotSitewise/Models/DescribeLoggingOptionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeLoggingOptionsError](src/AmazonIotSitewise/Errors/DescribeLoggingOptionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeLoggingOptionsResponse, DescribeLoggingOptionsError&gt;&gt; DescribeLoggingOptionsAsResult(DescribeLoggingOptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6380,6 +8997,30 @@ catch (ApiException<PutLoggingOptionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LoggingApi.PutLoggingOptionsAsResult(new PutLoggingOptionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6398,6 +9039,8 @@ catch (ApiException<PutLoggingOptionsError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[PutLoggingOptionsError](src/AmazonIotSitewise/Errors/PutLoggingOptionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, PutLoggingOptionsError&gt;&gt; PutLoggingOptionsAsResult(PutLoggingOptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6451,6 +9094,31 @@ catch (ApiException<DescribeComputationModelExecutionSummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeComputationModelExecutionSummaryAsResult(
+    new DescribeComputationModelExecutionSummaryRequest { ComputationModelId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeComputationModelExecutionSummaryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6469,6 +9137,8 @@ catch (ApiException<DescribeComputationModelExecutionSummaryError> ex)
 **OnSuccess**: <code>[DescribeComputationModelExecutionSummaryResponse](src/AmazonIotSitewise/Models/DescribeComputationModelExecutionSummaryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeComputationModelExecutionSummaryError](src/AmazonIotSitewise/Errors/DescribeComputationModelExecutionSummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeComputationModelExecutionSummaryResponse, DescribeComputationModelExecutionSummaryError&gt;&gt; DescribeComputationModelExecutionSummaryAsResult(DescribeComputationModelExecutionSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6520,6 +9190,33 @@ catch (ApiException<GetCaptureDataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetCaptureDataAsResult(new GetCaptureDataRequest
+{
+    WorkspaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCaptureDataResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6538,6 +9235,8 @@ catch (ApiException<GetCaptureDataError> ex)
 **OnSuccess**: <code>[GetCaptureDataResponse](src/AmazonIotSitewise/Models/GetCaptureDataResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[GetCaptureDataError](src/AmazonIotSitewise/Errors/GetCaptureDataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCaptureDataResponse, GetCaptureDataError&gt;&gt; GetCaptureDataAsResult(GetCaptureDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6590,6 +9289,34 @@ catch (ApiException<GetQueryResultsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetQueryResultsAsResult(new GetQueryResultsRequest
+{
+    WorkspaceName = "some example string",
+    QueryId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetQueryResultsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6608,6 +9335,8 @@ catch (ApiException<GetQueryResultsError> ex)
 **OnSuccess**: <code>[GetQueryResultsResponse](src/AmazonIotSitewise/Models/GetQueryResultsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[GetQueryResultsError](src/AmazonIotSitewise/Errors/GetQueryResultsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetQueryResultsResponse, GetQueryResultsError&gt;&gt; GetQueryResultsAsResult(GetQueryResultsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6660,6 +9389,34 @@ catch (ApiException<GetSearchResultsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetSearchResultsAsResult(new GetSearchResultsRequest
+{
+    SearchId = "some example string",
+    WorkspaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSearchResultsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6678,6 +9435,8 @@ catch (ApiException<GetSearchResultsError> ex)
 **OnSuccess**: <code>[GetSearchResultsResponse](src/AmazonIotSitewise/Models/GetSearchResultsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[GetSearchResultsError](src/AmazonIotSitewise/Errors/GetSearchResultsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSearchResultsResponse, GetSearchResultsError&gt;&gt; GetSearchResultsAsResult(GetSearchResultsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6726,6 +9485,30 @@ catch (ApiException<InvokeAssistantError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.InvokeAssistantAsResult(new InvokeAssistantRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type InvokeAssistantResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6744,6 +9527,8 @@ catch (ApiException<InvokeAssistantError> ex)
 **OnSuccess**: <code>[InvokeAssistantResponse](src/AmazonIotSitewise/Models/InvokeAssistantResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[InvokeAssistantError](src/AmazonIotSitewise/Errors/InvokeAssistantError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;InvokeAssistantResponse, InvokeAssistantError&gt;&gt; InvokeAssistantAsResult(InvokeAssistantRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6796,6 +9581,34 @@ catch (ApiException<ListAssetRelationships2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAssetRelationships2AsResult(new ListAssetRelationships2Request
+{
+    AssetId = "some example string",
+    TraversalType = TraversalType.PathToRoot,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssetRelationshipsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6814,6 +9627,8 @@ catch (ApiException<ListAssetRelationships2Error> ex)
 **OnSuccess**: <code>[ListAssetRelationshipsResponse](src/AmazonIotSitewise/Models/ListAssetRelationshipsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListAssetRelationships2Error](src/AmazonIotSitewise/Errors/ListAssetRelationships2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssetRelationshipsResponse, ListAssetRelationships2Error&gt;&gt; ListAssetRelationships2AsResult(ListAssetRelationships2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6865,6 +9680,33 @@ catch (ApiException<ListCompositionRelationshipsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListCompositionRelationshipsAsResult(new ListCompositionRelationshipsRequest
+{
+    AssetModelId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListCompositionRelationshipsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6883,6 +9725,8 @@ catch (ApiException<ListCompositionRelationshipsError> ex)
 **OnSuccess**: <code>[ListCompositionRelationshipsResponse](src/AmazonIotSitewise/Models/ListCompositionRelationshipsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListCompositionRelationshipsError](src/AmazonIotSitewise/Errors/ListCompositionRelationshipsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListCompositionRelationshipsResponse, ListCompositionRelationshipsError&gt;&gt; ListCompositionRelationshipsAsResult(ListCompositionRelationshipsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6932,6 +9776,31 @@ catch (ApiException<ListComputationModelResolveToResourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListComputationModelResolveToResourcesAsResult(
+    new ListComputationModelResolveToResourcesRequest { ComputationModelId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListComputationModelResolveToResourcesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6950,6 +9819,8 @@ catch (ApiException<ListComputationModelResolveToResourcesError> ex)
 **OnSuccess**: <code>[ListComputationModelResolveToResourcesResponse](src/AmazonIotSitewise/Models/ListComputationModelResolveToResourcesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListComputationModelResolveToResourcesError](src/AmazonIotSitewise/Errors/ListComputationModelResolveToResourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListComputationModelResolveToResourcesResponse, ListComputationModelResolveToResourcesError&gt;&gt; ListComputationModelResolveToResourcesAsResult(ListComputationModelResolveToResourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7003,6 +9874,35 @@ catch (ApiException<ListDatasetDataSegmentRelationshipsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListDatasetDataSegmentRelationshipsAsResult(
+    new ListDatasetDataSegmentRelationshipsRequest
+    {
+        DatasetId = "some example string",
+        WorkspaceName = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDatasetDataSegmentRelationshipsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7021,6 +9921,8 @@ catch (ApiException<ListDatasetDataSegmentRelationshipsError> ex)
 **OnSuccess**: <code>[ListDatasetDataSegmentRelationshipsResponse](src/AmazonIotSitewise/Models/ListDatasetDataSegmentRelationshipsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListDatasetDataSegmentRelationshipsError](src/AmazonIotSitewise/Errors/ListDatasetDataSegmentRelationshipsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDatasetDataSegmentRelationshipsResponse, ListDatasetDataSegmentRelationshipsError&gt;&gt; ListDatasetDataSegmentRelationshipsAsResult(ListDatasetDataSegmentRelationshipsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7076,6 +9978,33 @@ catch (ApiException<CreatePipelineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pipelines.CreatePipelineAsResult(new CreatePipelineRequest
+{
+    WorkspaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePipelineResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7094,6 +10023,8 @@ catch (ApiException<CreatePipelineError> ex)
 **OnSuccess**: <code>[CreatePipelineResponse](src/AmazonIotSitewise/Models/CreatePipelineResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CreatePipelineError](src/AmazonIotSitewise/Errors/CreatePipelineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePipelineResponse, CreatePipelineError&gt;&gt; CreatePipelineAsResult(CreatePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7146,6 +10077,34 @@ catch (ApiException<DeletePipelineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pipelines.DeletePipelineAsResult(new DeletePipelineRequest
+{
+    WorkspaceName = "some example string",
+    PipelineName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeletePipelineResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7164,6 +10123,8 @@ catch (ApiException<DeletePipelineError> ex)
 **OnSuccess**: <code>[DeletePipelineResponse](src/AmazonIotSitewise/Models/DeletePipelineResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DeletePipelineError](src/AmazonIotSitewise/Errors/DeletePipelineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeletePipelineResponse, DeletePipelineError&gt;&gt; DeletePipelineAsResult(DeletePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7216,6 +10177,34 @@ catch (ApiException<DescribePipelineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pipelines.DescribePipelineAsResult(new DescribePipelineRequest
+{
+    WorkspaceName = "some example string",
+    PipelineName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribePipelineResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7234,6 +10223,8 @@ catch (ApiException<DescribePipelineError> ex)
 **OnSuccess**: <code>[DescribePipelineResponse](src/AmazonIotSitewise/Models/DescribePipelineResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribePipelineError](src/AmazonIotSitewise/Errors/DescribePipelineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribePipelineResponse, DescribePipelineError&gt;&gt; DescribePipelineAsResult(DescribePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7285,6 +10276,33 @@ catch (ApiException<ListPipelinesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pipelines.ListPipelinesAsResult(new ListPipelinesRequest
+{
+    WorkspaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPipelinesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7303,6 +10321,8 @@ catch (ApiException<ListPipelinesError> ex)
 **OnSuccess**: <code>[ListPipelinesResponse](src/AmazonIotSitewise/Models/ListPipelinesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListPipelinesError](src/AmazonIotSitewise/Errors/ListPipelinesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPipelinesResponse, ListPipelinesError&gt;&gt; ListPipelinesAsResult(ListPipelinesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7355,6 +10375,34 @@ catch (ApiException<UpdatePipelineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pipelines.UpdatePipelineAsResult(new UpdatePipelineRequest
+{
+    WorkspaceName = "some example string",
+    PipelineName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdatePipelineResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7373,6 +10421,8 @@ catch (ApiException<UpdatePipelineError> ex)
 **OnSuccess**: <code>[UpdatePipelineResponse](src/AmazonIotSitewise/Models/UpdatePipelineResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[UpdatePipelineError](src/AmazonIotSitewise/Errors/UpdatePipelineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdatePipelineResponse, UpdatePipelineError&gt;&gt; UpdatePipelineAsResult(UpdatePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7425,6 +10475,30 @@ catch (ApiException<CreatePortalError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Portals.CreatePortalAsResult(new CreatePortalRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePortalResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7443,6 +10517,8 @@ catch (ApiException<CreatePortalError> ex)
 **OnSuccess**: <code>[CreatePortalResponse](src/AmazonIotSitewise/Models/CreatePortalResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CreatePortalError](src/AmazonIotSitewise/Errors/CreatePortalError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePortalResponse, CreatePortalError&gt;&gt; CreatePortalAsResult(CreatePortalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7491,6 +10567,30 @@ catch (ApiException<DeletePortalError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Portals.DeletePortalAsResult(new DeletePortalRequest { PortalId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeletePortalResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7509,6 +10609,8 @@ catch (ApiException<DeletePortalError> ex)
 **OnSuccess**: <code>[DeletePortalResponse](src/AmazonIotSitewise/Models/DeletePortalResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DeletePortalError](src/AmazonIotSitewise/Errors/DeletePortalError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeletePortalResponse, DeletePortalError&gt;&gt; DeletePortalAsResult(DeletePortalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7557,6 +10659,33 @@ catch (ApiException<DescribePortalError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Portals.DescribePortalAsResult(new DescribePortalRequest
+{
+    PortalId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribePortalResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7575,6 +10704,8 @@ catch (ApiException<DescribePortalError> ex)
 **OnSuccess**: <code>[DescribePortalResponse](src/AmazonIotSitewise/Models/DescribePortalResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribePortalError](src/AmazonIotSitewise/Errors/DescribePortalError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribePortalResponse, DescribePortalError&gt;&gt; DescribePortalAsResult(DescribePortalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7623,6 +10754,30 @@ catch (ApiException<ListPortalsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Portals.ListPortalsAsResult(new ListPortalsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPortalsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7641,6 +10796,8 @@ catch (ApiException<ListPortalsError> ex)
 **OnSuccess**: <code>[ListPortalsResponse](src/AmazonIotSitewise/Models/ListPortalsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListPortalsError](src/AmazonIotSitewise/Errors/ListPortalsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPortalsResponse, ListPortalsError&gt;&gt; ListPortalsAsResult(ListPortalsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7689,6 +10846,30 @@ catch (ApiException<UpdatePortalError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Portals.UpdatePortalAsResult(new UpdatePortalRequest { PortalId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdatePortalResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7707,6 +10888,8 @@ catch (ApiException<UpdatePortalError> ex)
 **OnSuccess**: <code>[UpdatePortalResponse](src/AmazonIotSitewise/Models/UpdatePortalResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[UpdatePortalError](src/AmazonIotSitewise/Errors/UpdatePortalError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdatePortalResponse, UpdatePortalError&gt;&gt; UpdatePortalAsResult(UpdatePortalRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7762,6 +10945,33 @@ catch (ApiException<BatchAssociateProjectAssets2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.BatchAssociateProjectAssets2AsResult(new BatchAssociateProjectAssets2Request
+{
+    ProjectId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchAssociateProjectAssetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7780,6 +10990,8 @@ catch (ApiException<BatchAssociateProjectAssets2Error> ex)
 **OnSuccess**: <code>[BatchAssociateProjectAssetsResponse](src/AmazonIotSitewise/Models/BatchAssociateProjectAssetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[BatchAssociateProjectAssets2Error](src/AmazonIotSitewise/Errors/BatchAssociateProjectAssets2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchAssociateProjectAssetsResponse, BatchAssociateProjectAssets2Error&gt;&gt; BatchAssociateProjectAssets2AsResult(BatchAssociateProjectAssets2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7831,6 +11043,33 @@ catch (ApiException<BatchDisassociateProjectAssets2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.BatchDisassociateProjectAssets2AsResult(new BatchDisassociateProjectAssets2Request
+{
+    ProjectId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchDisassociateProjectAssetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7849,6 +11088,8 @@ catch (ApiException<BatchDisassociateProjectAssets2Error> ex)
 **OnSuccess**: <code>[BatchDisassociateProjectAssetsResponse](src/AmazonIotSitewise/Models/BatchDisassociateProjectAssetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[BatchDisassociateProjectAssets2Error](src/AmazonIotSitewise/Errors/BatchDisassociateProjectAssets2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchDisassociateProjectAssetsResponse, BatchDisassociateProjectAssets2Error&gt;&gt; BatchDisassociateProjectAssets2AsResult(BatchDisassociateProjectAssets2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7897,6 +11138,30 @@ catch (ApiException<CreateProjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.CreateProjectAsResult(new CreateProjectRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateProjectResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7915,6 +11180,8 @@ catch (ApiException<CreateProjectError> ex)
 **OnSuccess**: <code>[CreateProjectResponse](src/AmazonIotSitewise/Models/CreateProjectResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CreateProjectError](src/AmazonIotSitewise/Errors/CreateProjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateProjectResponse, CreateProjectError&gt;&gt; CreateProjectAsResult(CreateProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7963,6 +11230,33 @@ catch (ApiException<DeleteProjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.DeleteProjectAsResult(new DeleteProjectRequest
+{
+    ProjectId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7981,6 +11275,8 @@ catch (ApiException<DeleteProjectError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DeleteProjectError](src/AmazonIotSitewise/Errors/DeleteProjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteProjectError&gt;&gt; DeleteProjectAsResult(DeleteProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8032,6 +11328,33 @@ catch (ApiException<DescribeProjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.DescribeProjectAsResult(new DescribeProjectRequest
+{
+    ProjectId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeProjectResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8050,6 +11373,8 @@ catch (ApiException<DescribeProjectError> ex)
 **OnSuccess**: <code>[DescribeProjectResponse](src/AmazonIotSitewise/Models/DescribeProjectResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeProjectError](src/AmazonIotSitewise/Errors/DescribeProjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeProjectResponse, DescribeProjectError&gt;&gt; DescribeProjectAsResult(DescribeProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8101,6 +11426,33 @@ catch (ApiException<ListProjectAssets2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.ListProjectAssets2AsResult(new ListProjectAssets2Request
+{
+    ProjectId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListProjectAssetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8119,6 +11471,8 @@ catch (ApiException<ListProjectAssets2Error> ex)
 **OnSuccess**: <code>[ListProjectAssetsResponse](src/AmazonIotSitewise/Models/ListProjectAssetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListProjectAssets2Error](src/AmazonIotSitewise/Errors/ListProjectAssets2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListProjectAssetsResponse, ListProjectAssets2Error&gt;&gt; ListProjectAssets2AsResult(ListProjectAssets2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8167,6 +11521,30 @@ catch (ApiException<ListProjectsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.ListProjectsAsResult(new ListProjectsRequest { PortalId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListProjectsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8185,6 +11563,8 @@ catch (ApiException<ListProjectsError> ex)
 **OnSuccess**: <code>[ListProjectsResponse](src/AmazonIotSitewise/Models/ListProjectsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListProjectsError](src/AmazonIotSitewise/Errors/ListProjectsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListProjectsResponse, ListProjectsError&gt;&gt; ListProjectsAsResult(ListProjectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8233,6 +11613,33 @@ catch (ApiException<UpdateProjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.UpdateProjectAsResult(new UpdateProjectRequest
+{
+    ProjectId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8251,6 +11658,8 @@ catch (ApiException<UpdateProjectError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[UpdateProjectError](src/AmazonIotSitewise/Errors/UpdateProjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateProjectError&gt;&gt; UpdateProjectAsResult(UpdateProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8304,6 +11713,31 @@ catch (ApiException<BatchGetAssetPropertyAggregatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Properties.BatchGetAssetPropertyAggregatesAsResult(
+    new BatchGetAssetPropertyAggregatesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetAssetPropertyAggregatesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8322,6 +11756,8 @@ catch (ApiException<BatchGetAssetPropertyAggregatesError> ex)
 **OnSuccess**: <code>[BatchGetAssetPropertyAggregatesResponse](src/AmazonIotSitewise/Models/BatchGetAssetPropertyAggregatesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[BatchGetAssetPropertyAggregatesError](src/AmazonIotSitewise/Errors/BatchGetAssetPropertyAggregatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetAssetPropertyAggregatesResponse, BatchGetAssetPropertyAggregatesError&gt;&gt; BatchGetAssetPropertyAggregatesAsResult(BatchGetAssetPropertyAggregatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8370,6 +11806,30 @@ catch (ApiException<BatchGetAssetPropertyValueError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Properties.BatchGetAssetPropertyValueAsResult(new BatchGetAssetPropertyValueRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetAssetPropertyValueResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8388,6 +11848,8 @@ catch (ApiException<BatchGetAssetPropertyValueError> ex)
 **OnSuccess**: <code>[BatchGetAssetPropertyValueResponse](src/AmazonIotSitewise/Models/BatchGetAssetPropertyValueResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[BatchGetAssetPropertyValueError](src/AmazonIotSitewise/Errors/BatchGetAssetPropertyValueError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetAssetPropertyValueResponse, BatchGetAssetPropertyValueError&gt;&gt; BatchGetAssetPropertyValueAsResult(BatchGetAssetPropertyValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8437,6 +11899,31 @@ catch (ApiException<BatchGetAssetPropertyValueHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Properties.BatchGetAssetPropertyValueHistoryAsResult(
+    new BatchGetAssetPropertyValueHistoryRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetAssetPropertyValueHistoryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8455,6 +11942,8 @@ catch (ApiException<BatchGetAssetPropertyValueHistoryError> ex)
 **OnSuccess**: <code>[BatchGetAssetPropertyValueHistoryResponse](src/AmazonIotSitewise/Models/BatchGetAssetPropertyValueHistoryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[BatchGetAssetPropertyValueHistoryError](src/AmazonIotSitewise/Errors/BatchGetAssetPropertyValueHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetAssetPropertyValueHistoryResponse, BatchGetAssetPropertyValueHistoryError&gt;&gt; BatchGetAssetPropertyValueHistoryAsResult(BatchGetAssetPropertyValueHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8503,6 +11992,30 @@ catch (ApiException<BatchPutAssetPropertyValueError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Properties.BatchPutAssetPropertyValueAsResult(new BatchPutAssetPropertyValueRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchPutAssetPropertyValueResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8521,6 +12034,8 @@ catch (ApiException<BatchPutAssetPropertyValueError> ex)
 **OnSuccess**: <code>[BatchPutAssetPropertyValueResponse](src/AmazonIotSitewise/Models/BatchPutAssetPropertyValueResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[BatchPutAssetPropertyValueError](src/AmazonIotSitewise/Errors/BatchPutAssetPropertyValueError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchPutAssetPropertyValueResponse, BatchPutAssetPropertyValueError&gt;&gt; BatchPutAssetPropertyValueAsResult(BatchPutAssetPropertyValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8573,6 +12088,34 @@ catch (ApiException<DescribeAssetProperty2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Properties.DescribeAssetProperty2AsResult(new DescribeAssetProperty2Request
+{
+    AssetId = "some example string",
+    PropertyId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeAssetPropertyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8591,6 +12134,8 @@ catch (ApiException<DescribeAssetProperty2Error> ex)
 **OnSuccess**: <code>[DescribeAssetPropertyResponse](src/AmazonIotSitewise/Models/DescribeAssetPropertyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeAssetProperty2Error](src/AmazonIotSitewise/Errors/DescribeAssetProperty2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeAssetPropertyResponse, DescribeAssetProperty2Error&gt;&gt; DescribeAssetProperty2AsResult(DescribeAssetProperty2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8645,6 +12190,36 @@ catch (ApiException<GetAssetPropertyAggregatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Properties.GetAssetPropertyAggregatesAsResult(new GetAssetPropertyAggregatesRequest
+{
+    AggregateTypes = [AggregateType.Average],
+    Resolution = "some example string",
+    StartDate = DateTimeOffset.Parse("2024-01-15T09:30:00Z"),
+    EndDate = DateTimeOffset.Parse("2024-01-15T09:30:00Z"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAssetPropertyAggregatesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8663,6 +12238,8 @@ catch (ApiException<GetAssetPropertyAggregatesError> ex)
 **OnSuccess**: <code>[GetAssetPropertyAggregatesResponse](src/AmazonIotSitewise/Models/GetAssetPropertyAggregatesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[GetAssetPropertyAggregatesError](src/AmazonIotSitewise/Errors/GetAssetPropertyAggregatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAssetPropertyAggregatesResponse, GetAssetPropertyAggregatesError&gt;&gt; GetAssetPropertyAggregatesAsResult(GetAssetPropertyAggregatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8711,6 +12288,30 @@ catch (ApiException<GetAssetPropertyValueError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Properties.GetAssetPropertyValueAsResult(new GetAssetPropertyValueRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAssetPropertyValueResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8729,6 +12330,8 @@ catch (ApiException<GetAssetPropertyValueError> ex)
 **OnSuccess**: <code>[GetAssetPropertyValueResponse](src/AmazonIotSitewise/Models/GetAssetPropertyValueResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[GetAssetPropertyValueError](src/AmazonIotSitewise/Errors/GetAssetPropertyValueError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAssetPropertyValueResponse, GetAssetPropertyValueError&gt;&gt; GetAssetPropertyValueAsResult(GetAssetPropertyValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8777,6 +12380,30 @@ catch (ApiException<GetAssetPropertyValueHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Properties.GetAssetPropertyValueHistoryAsResult(new GetAssetPropertyValueHistoryRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAssetPropertyValueHistoryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8795,6 +12422,8 @@ catch (ApiException<GetAssetPropertyValueHistoryError> ex)
 **OnSuccess**: <code>[GetAssetPropertyValueHistoryResponse](src/AmazonIotSitewise/Models/GetAssetPropertyValueHistoryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[GetAssetPropertyValueHistoryError](src/AmazonIotSitewise/Errors/GetAssetPropertyValueHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAssetPropertyValueHistoryResponse, GetAssetPropertyValueHistoryError&gt;&gt; GetAssetPropertyValueHistoryAsResult(GetAssetPropertyValueHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8851,6 +12480,38 @@ catch (ApiException<GetInterpolatedAssetPropertyValuesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Properties.GetInterpolatedAssetPropertyValuesAsResult(
+    new GetInterpolatedAssetPropertyValuesRequest
+    {
+        StartTimeInSeconds = 1,
+        EndTimeInSeconds = 1,
+        Quality = QualityVariantCccbdl.Good,
+        IntervalInSeconds = 1,
+        Type = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetInterpolatedAssetPropertyValuesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8869,6 +12530,8 @@ catch (ApiException<GetInterpolatedAssetPropertyValuesError> ex)
 **OnSuccess**: <code>[GetInterpolatedAssetPropertyValuesResponse](src/AmazonIotSitewise/Models/GetInterpolatedAssetPropertyValuesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[GetInterpolatedAssetPropertyValuesError](src/AmazonIotSitewise/Errors/GetInterpolatedAssetPropertyValuesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetInterpolatedAssetPropertyValuesResponse, GetInterpolatedAssetPropertyValuesError&gt;&gt; GetInterpolatedAssetPropertyValuesAsResult(GetInterpolatedAssetPropertyValuesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8920,6 +12583,33 @@ catch (ApiException<ListAssetModelProperties2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Properties.ListAssetModelProperties2AsResult(new ListAssetModelProperties2Request
+{
+    AssetModelId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssetModelPropertiesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8938,6 +12628,8 @@ catch (ApiException<ListAssetModelProperties2Error> ex)
 **OnSuccess**: <code>[ListAssetModelPropertiesResponse](src/AmazonIotSitewise/Models/ListAssetModelPropertiesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListAssetModelProperties2Error](src/AmazonIotSitewise/Errors/ListAssetModelProperties2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssetModelPropertiesResponse, ListAssetModelProperties2Error&gt;&gt; ListAssetModelProperties2AsResult(ListAssetModelProperties2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8989,6 +12681,33 @@ catch (ApiException<ListAssetProperties2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Properties.ListAssetProperties2AsResult(new ListAssetProperties2Request
+{
+    AssetId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssetPropertiesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9007,6 +12726,8 @@ catch (ApiException<ListAssetProperties2Error> ex)
 **OnSuccess**: <code>[ListAssetPropertiesResponse](src/AmazonIotSitewise/Models/ListAssetPropertiesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListAssetProperties2Error](src/AmazonIotSitewise/Errors/ListAssetProperties2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssetPropertiesResponse, ListAssetProperties2Error&gt;&gt; ListAssetProperties2AsResult(ListAssetProperties2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9059,6 +12780,34 @@ catch (ApiException<UpdateAssetProperty2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Properties.UpdateAssetProperty2AsResult(new UpdateAssetProperty2Request
+{
+    AssetId = "some example string",
+    PropertyId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9077,6 +12826,8 @@ catch (ApiException<UpdateAssetProperty2Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[UpdateAssetProperty2Error](src/AmazonIotSitewise/Errors/UpdateAssetProperty2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateAssetProperty2Error&gt;&gt; UpdateAssetProperty2AsResult(UpdateAssetProperty2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9133,6 +12884,34 @@ catch (ApiException<DescribeQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Queries.DescribeQueryAsResult(new DescribeQueryRequest
+{
+    WorkspaceName = "some example string",
+    QueryId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeQueryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9151,6 +12930,8 @@ catch (ApiException<DescribeQueryError> ex)
 **OnSuccess**: <code>[DescribeQueryResponse](src/AmazonIotSitewise/Models/DescribeQueryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeQueryError](src/AmazonIotSitewise/Errors/DescribeQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeQueryResponse, DescribeQueryError&gt;&gt; DescribeQueryAsResult(DescribeQueryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9199,6 +12980,30 @@ catch (ApiException<ExecuteQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Queries.ExecuteQueryAsResult(new ExecuteQueryRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ExecuteQueryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9217,6 +13022,8 @@ catch (ApiException<ExecuteQueryError> ex)
 **OnSuccess**: <code>[ExecuteQueryResponse](src/AmazonIotSitewise/Models/ExecuteQueryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ExecuteQueryError](src/AmazonIotSitewise/Errors/ExecuteQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ExecuteQueryResponse, ExecuteQueryError&gt;&gt; ExecuteQueryAsResult(ExecuteQueryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9265,6 +13072,30 @@ catch (ApiException<ListQueriesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Queries.ListQueriesAsResult(new ListQueriesRequest { WorkspaceName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListQueriesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9283,6 +13114,8 @@ catch (ApiException<ListQueriesError> ex)
 **OnSuccess**: <code>[ListQueriesResponse](src/AmazonIotSitewise/Models/ListQueriesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListQueriesError](src/AmazonIotSitewise/Errors/ListQueriesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListQueriesResponse, ListQueriesError&gt;&gt; ListQueriesAsResult(ListQueriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9331,6 +13164,30 @@ catch (ApiException<StartQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Queries.StartQueryAsResult(new StartQueryRequest { WorkspaceName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartQueryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9349,6 +13206,8 @@ catch (ApiException<StartQueryError> ex)
 **OnSuccess**: <code>[StartQueryResponse](src/AmazonIotSitewise/Models/StartQueryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[StartQueryError](src/AmazonIotSitewise/Errors/StartQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartQueryResponse, StartQueryError&gt;&gt; StartQueryAsResult(StartQueryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9405,6 +13264,34 @@ catch (ApiException<DescribeSearchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Searches.DescribeSearchAsResult(new DescribeSearchRequest
+{
+    WorkspaceName = "some example string",
+    SearchId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeSearchResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9423,6 +13310,8 @@ catch (ApiException<DescribeSearchError> ex)
 **OnSuccess**: <code>[DescribeSearchResponse](src/AmazonIotSitewise/Models/DescribeSearchResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeSearchError](src/AmazonIotSitewise/Errors/DescribeSearchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeSearchResponse, DescribeSearchError&gt;&gt; DescribeSearchAsResult(DescribeSearchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9474,6 +13363,33 @@ catch (ApiException<ListSearchesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Searches.ListSearchesAsResult(new ListSearchesRequest
+{
+    WorkspaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSearchesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9492,6 +13408,8 @@ catch (ApiException<ListSearchesError> ex)
 **OnSuccess**: <code>[ListSearchesResponse](src/AmazonIotSitewise/Models/ListSearchesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListSearchesError](src/AmazonIotSitewise/Errors/ListSearchesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSearchesResponse, ListSearchesError&gt;&gt; ListSearchesAsResult(ListSearchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9540,6 +13458,33 @@ catch (ApiException<StartSearchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Searches.StartSearchAsResult(new StartSearchRequest
+{
+    WorkspaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartSearchResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9558,6 +13503,8 @@ catch (ApiException<StartSearchError> ex)
 **OnSuccess**: <code>[StartSearchResponse](src/AmazonIotSitewise/Models/StartSearchResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[StartSearchError](src/AmazonIotSitewise/Errors/StartSearchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartSearchResponse, StartSearchError&gt;&gt; StartSearchAsResult(StartSearchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9613,6 +13560,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9631,6 +13605,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonIotSitewise/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonIotSitewise/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9679,6 +13655,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9697,6 +13697,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonIotSitewise/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9749,6 +13751,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9767,6 +13797,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonIotSitewise/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9819,6 +13851,30 @@ catch (ApiException<CreateTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.CreateTaskAsResult(new CreateTaskRequest { WorkspaceName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateTaskResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9837,6 +13893,8 @@ catch (ApiException<CreateTaskError> ex)
 **OnSuccess**: <code>[CreateTaskResponse](src/AmazonIotSitewise/Models/CreateTaskResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CreateTaskError](src/AmazonIotSitewise/Errors/CreateTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateTaskResponse, CreateTaskError&gt;&gt; CreateTaskAsResult(CreateTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9889,6 +13947,34 @@ catch (ApiException<DeleteTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.DeleteTaskAsResult(new DeleteTaskRequest
+{
+    WorkspaceName = "some example string",
+    TaskName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteTaskResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9907,6 +13993,8 @@ catch (ApiException<DeleteTaskError> ex)
 **OnSuccess**: <code>[DeleteTaskResponse](src/AmazonIotSitewise/Models/DeleteTaskResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DeleteTaskError](src/AmazonIotSitewise/Errors/DeleteTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteTaskResponse, DeleteTaskError&gt;&gt; DeleteTaskAsResult(DeleteTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9959,6 +14047,34 @@ catch (ApiException<DescribeTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.DescribeTaskAsResult(new DescribeTaskRequest
+{
+    WorkspaceName = "some example string",
+    TaskName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeTaskResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9977,6 +14093,8 @@ catch (ApiException<DescribeTaskError> ex)
 **OnSuccess**: <code>[DescribeTaskResponse](src/AmazonIotSitewise/Models/DescribeTaskResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeTaskError](src/AmazonIotSitewise/Errors/DescribeTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeTaskResponse, DescribeTaskError&gt;&gt; DescribeTaskAsResult(DescribeTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10025,6 +14143,30 @@ catch (ApiException<ListTasksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.ListTasksAsResult(new ListTasksRequest { WorkspaceName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTasksResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10043,6 +14185,8 @@ catch (ApiException<ListTasksError> ex)
 **OnSuccess**: <code>[ListTasksResponse](src/AmazonIotSitewise/Models/ListTasksResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListTasksError](src/AmazonIotSitewise/Errors/ListTasksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTasksResponse, ListTasksError&gt;&gt; ListTasksAsResult(ListTasksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10095,6 +14239,34 @@ catch (ApiException<UpdateTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.UpdateTaskAsResult(new UpdateTaskRequest
+{
+    WorkspaceName = "some example string",
+    TaskName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateTaskResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10113,6 +14285,8 @@ catch (ApiException<UpdateTaskError> ex)
 **OnSuccess**: <code>[UpdateTaskResponse](src/AmazonIotSitewise/Models/UpdateTaskResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[UpdateTaskError](src/AmazonIotSitewise/Errors/UpdateTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateTaskResponse, UpdateTaskError&gt;&gt; UpdateTaskAsResult(UpdateTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10171,6 +14345,36 @@ catch (ApiException<AssociateTimeSeriesToAssetPropertyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TimeSeries.AssociateTimeSeriesToAssetPropertyAsResult(
+    new AssociateTimeSeriesToAssetPropertyRequest
+    {
+        Alias = "some example string",
+        AssetId = "some example string",
+        PropertyId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10189,6 +14393,8 @@ catch (ApiException<AssociateTimeSeriesToAssetPropertyError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[AssociateTimeSeriesToAssetPropertyError](src/AmazonIotSitewise/Errors/AssociateTimeSeriesToAssetPropertyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, AssociateTimeSeriesToAssetPropertyError&gt;&gt; AssociateTimeSeriesToAssetPropertyAsResult(AssociateTimeSeriesToAssetPropertyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10237,6 +14443,30 @@ catch (ApiException<DeleteTimeSeriesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TimeSeries.DeleteTimeSeriesAsResult(new DeleteTimeSeriesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10255,6 +14485,8 @@ catch (ApiException<DeleteTimeSeriesError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DeleteTimeSeriesError](src/AmazonIotSitewise/Errors/DeleteTimeSeriesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteTimeSeriesError&gt;&gt; DeleteTimeSeriesAsResult(DeleteTimeSeriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10303,6 +14535,30 @@ catch (ApiException<DescribeTimeSeriesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TimeSeries.DescribeTimeSeriesAsResult(new DescribeTimeSeriesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeTimeSeriesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10321,6 +14577,8 @@ catch (ApiException<DescribeTimeSeriesError> ex)
 **OnSuccess**: <code>[DescribeTimeSeriesResponse](src/AmazonIotSitewise/Models/DescribeTimeSeriesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeTimeSeriesError](src/AmazonIotSitewise/Errors/DescribeTimeSeriesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeTimeSeriesResponse, DescribeTimeSeriesError&gt;&gt; DescribeTimeSeriesAsResult(DescribeTimeSeriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10375,6 +14633,36 @@ catch (ApiException<DisassociateTimeSeriesFromAssetPropertyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TimeSeries.DisassociateTimeSeriesFromAssetPropertyAsResult(
+    new DisassociateTimeSeriesFromAssetPropertyRequest
+    {
+        Alias = "some example string",
+        AssetId = "some example string",
+        PropertyId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10393,6 +14681,8 @@ catch (ApiException<DisassociateTimeSeriesFromAssetPropertyError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DisassociateTimeSeriesFromAssetPropertyError](src/AmazonIotSitewise/Errors/DisassociateTimeSeriesFromAssetPropertyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DisassociateTimeSeriesFromAssetPropertyError&gt;&gt; DisassociateTimeSeriesFromAssetPropertyAsResult(DisassociateTimeSeriesFromAssetPropertyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10441,6 +14731,30 @@ catch (ApiException<ListTimeSeriesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TimeSeries.ListTimeSeriesAsResult(new ListTimeSeriesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTimeSeriesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10459,6 +14773,8 @@ catch (ApiException<ListTimeSeriesError> ex)
 **OnSuccess**: <code>[ListTimeSeriesResponse](src/AmazonIotSitewise/Models/ListTimeSeriesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListTimeSeriesError](src/AmazonIotSitewise/Errors/ListTimeSeriesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTimeSeriesResponse, ListTimeSeriesError&gt;&gt; ListTimeSeriesAsResult(ListTimeSeriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10511,6 +14827,30 @@ catch (ApiException<CreateWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.CreateWorkspaceAsResult(new CreateWorkspaceRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateWorkspaceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10529,6 +14869,8 @@ catch (ApiException<CreateWorkspaceError> ex)
 **OnSuccess**: <code>[CreateWorkspaceResponse](src/AmazonIotSitewise/Models/CreateWorkspaceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[CreateWorkspaceError](src/AmazonIotSitewise/Errors/CreateWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateWorkspaceResponse, CreateWorkspaceError&gt;&gt; CreateWorkspaceAsResult(CreateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10580,6 +14922,33 @@ catch (ApiException<DeleteWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.DeleteWorkspaceAsResult(new DeleteWorkspaceRequest
+{
+    WorkspaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteWorkspaceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10598,6 +14967,8 @@ catch (ApiException<DeleteWorkspaceError> ex)
 **OnSuccess**: <code>[DeleteWorkspaceResponse](src/AmazonIotSitewise/Models/DeleteWorkspaceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DeleteWorkspaceError](src/AmazonIotSitewise/Errors/DeleteWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteWorkspaceResponse, DeleteWorkspaceError&gt;&gt; DeleteWorkspaceAsResult(DeleteWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10649,6 +15020,33 @@ catch (ApiException<DescribeWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.DescribeWorkspaceAsResult(new DescribeWorkspaceRequest
+{
+    WorkspaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeWorkspaceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10667,6 +15065,8 @@ catch (ApiException<DescribeWorkspaceError> ex)
 **OnSuccess**: <code>[DescribeWorkspaceResponse](src/AmazonIotSitewise/Models/DescribeWorkspaceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[DescribeWorkspaceError](src/AmazonIotSitewise/Errors/DescribeWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeWorkspaceResponse, DescribeWorkspaceError&gt;&gt; DescribeWorkspaceAsResult(DescribeWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10715,6 +15115,30 @@ catch (ApiException<ListWorkspacesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.ListWorkspacesAsResult(new ListWorkspacesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListWorkspacesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10733,6 +15157,8 @@ catch (ApiException<ListWorkspacesError> ex)
 **OnSuccess**: <code>[ListWorkspacesResponse](src/AmazonIotSitewise/Models/ListWorkspacesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[ListWorkspacesError](src/AmazonIotSitewise/Errors/ListWorkspacesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListWorkspacesResponse, ListWorkspacesError&gt;&gt; ListWorkspacesAsResult(ListWorkspacesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10784,6 +15210,33 @@ catch (ApiException<UpdateWorkspaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Workspaces.UpdateWorkspaceAsResult(new UpdateWorkspaceRequest
+{
+    WorkspaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateWorkspaceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10802,6 +15255,8 @@ catch (ApiException<UpdateWorkspaceError> ex)
 **OnSuccess**: <code>[UpdateWorkspaceResponse](src/AmazonIotSitewise/Models/UpdateWorkspaceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIotSitewise/Core/Exceptions/ApiException.cs)&lt;[UpdateWorkspaceError](src/AmazonIotSitewise/Errors/UpdateWorkspaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateWorkspaceResponse, UpdateWorkspaceError&gt;&gt; UpdateWorkspaceAsResult(UpdateWorkspaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

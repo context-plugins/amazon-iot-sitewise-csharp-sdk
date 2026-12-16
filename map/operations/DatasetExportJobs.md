@@ -12,6 +12,7 @@ Accessor: `client.DatasetExportJobs` · Source: `src/AmazonIotSitewise/Api/Datas
 - **Signature**: `CreateDatasetExportJob(CreateDatasetExportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkspaceName`
 - **Returns**: `CreateDatasetExportJobResponse`
+- **Result**: `Task<ApiResult<CreateDatasetExportJobResponse, CreateDatasetExportJobError>> CreateDatasetExportJobAsResult(CreateDatasetExportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDatasetExportJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.DatasetExportJobs` · Source: `src/AmazonIotSitewise/Api/Datas
 - **Signature**: `DescribeDatasetExportJob(DescribeDatasetExportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkspaceName`, `JobId`
 - **Returns**: `DescribeDatasetExportJobResponse`
+- **Result**: `Task<ApiResult<DescribeDatasetExportJobResponse, DescribeDatasetExportJobError>> DescribeDatasetExportJobAsResult(DescribeDatasetExportJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeDatasetExportJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +57,7 @@ Accessor: `client.DatasetExportJobs` · Source: `src/AmazonIotSitewise/Api/Datas
   - required: `WorkspaceName`
 - **Query params (wire ← C#)**: `filter` ← `Filter`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListDatasetExportJobsResponse`
+- **Result**: `Task<ApiResult<ListDatasetExportJobsResponse, ListDatasetExportJobsError>> ListDatasetExportJobsAsResult(ListDatasetExportJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDatasetExportJobsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

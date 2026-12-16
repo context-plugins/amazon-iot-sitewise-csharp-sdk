@@ -11,6 +11,7 @@ Accessor: `client.ConfigurationApi` · Source: `src/AmazonIotSitewise/Api/Config
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeDefaultEncryptionConfiguration(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeDefaultEncryptionConfigurationResponse`
+- **Result**: `Task<ApiResult<DescribeDefaultEncryptionConfigurationResponse, DescribeDefaultEncryptionConfigurationError>> DescribeDefaultEncryptionConfigurationAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeDefaultEncryptionConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.ConfigurationApi` · Source: `src/AmazonIotSitewise/Api/Config
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeStorageConfiguration(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeStorageConfigurationResponse`
+- **Result**: `Task<ApiResult<DescribeStorageConfigurationResponse, DescribeStorageConfigurationError>> DescribeStorageConfigurationAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeStorageConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.ConfigurationApi` · Source: `src/AmazonIotSitewise/Api/Config
 - **Auth**: `options.Sigv4`
 - **Signature**: `PutDefaultEncryptionConfiguration(PutDefaultEncryptionConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `PutDefaultEncryptionConfigurationResponse`
+- **Result**: `Task<ApiResult<PutDefaultEncryptionConfigurationResponse, PutDefaultEncryptionConfigurationError>> PutDefaultEncryptionConfigurationAsResult(PutDefaultEncryptionConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutDefaultEncryptionConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -68,6 +71,7 @@ Accessor: `client.ConfigurationApi` · Source: `src/AmazonIotSitewise/Api/Config
 - **Auth**: `options.Sigv4`
 - **Signature**: `PutStorageConfiguration(PutStorageConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `PutStorageConfigurationResponse`
+- **Result**: `Task<ApiResult<PutStorageConfigurationResponse, PutStorageConfigurationError>> PutStorageConfigurationAsResult(PutStorageConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutStorageConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

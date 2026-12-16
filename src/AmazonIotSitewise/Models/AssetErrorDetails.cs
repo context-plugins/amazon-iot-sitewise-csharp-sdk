@@ -19,8 +19,9 @@ public record AssetErrorDetails
     /// <summary>
     /// The error code.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("code")]
-    public string Code { get; } = "INTERNAL_FAILURE";
+    public string Code { get; private init; } = "INTERNAL_FAILURE";
 
     /// <summary>
     /// The error message.

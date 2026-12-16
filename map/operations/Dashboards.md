@@ -11,6 +11,7 @@ Accessor: `client.Dashboards` · Source: `src/AmazonIotSitewise/Api/Dashboards.c
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateDashboard(CreateDashboardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateDashboardResponse`
+- **Result**: `Task<ApiResult<CreateDashboardResponse, CreateDashboardError>> CreateDashboardAsResult(CreateDashboardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDashboardError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Dashboards` · Source: `src/AmazonIotSitewise/Api/Dashboards.c
   - required: `DashboardId`
 - **Query params (wire ← C#)**: `clientToken` ← `ClientToken`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteDashboardError>> DeleteDashboardAsResult(DeleteDashboardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDashboardError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.Dashboards` · Source: `src/AmazonIotSitewise/Api/Dashboards.c
 - **Signature**: `DescribeDashboard(DescribeDashboardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DashboardId`
 - **Returns**: `DescribeDashboardResponse`
+- **Result**: `Task<ApiResult<DescribeDashboardResponse, DescribeDashboardError>> DescribeDashboardAsResult(DescribeDashboardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeDashboardError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,6 +74,7 @@ Accessor: `client.Dashboards` · Source: `src/AmazonIotSitewise/Api/Dashboards.c
   - required: `ProjectId`
 - **Query params (wire ← C#)**: `projectId` ← `ProjectId`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListDashboardsResponse`
+- **Result**: `Task<ApiResult<ListDashboardsResponse, ListDashboardsError>> ListDashboardsAsResult(ListDashboardsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDashboardsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -89,6 +93,7 @@ Accessor: `client.Dashboards` · Source: `src/AmazonIotSitewise/Api/Dashboards.c
 - **Signature**: `UpdateDashboard(UpdateDashboardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DashboardId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateDashboardError>> UpdateDashboardAsResult(UpdateDashboardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateDashboardError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

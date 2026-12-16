@@ -12,6 +12,7 @@ Accessor: `client.CompositeModels` · Source: `src/AmazonIotSitewise/Api/Composi
 - **Signature**: `CreateAssetModelCompositeModel(CreateAssetModelCompositeModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssetModelId`
 - **Returns**: `CreateAssetModelCompositeModelResponse`
+- **Result**: `Task<ApiResult<CreateAssetModelCompositeModelResponse, CreateAssetModelCompositeModelError>> CreateAssetModelCompositeModelAsResult(CreateAssetModelCompositeModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateAssetModelCompositeModelError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetPreconditionFailedException([NotNullWhen(true)] out PreconditionFailedException? value)` [412] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -37,6 +38,7 @@ Accessor: `client.CompositeModels` · Source: `src/AmazonIotSitewise/Api/Composi
   - required: `AssetModelId`, `AssetModelCompositeModelId`
 - **Query params (wire ← C#)**: `clientToken` ← `ClientToken`
 - **Returns**: `DeleteAssetModelCompositeModelResponse`
+- **Result**: `Task<ApiResult<DeleteAssetModelCompositeModelResponse, DeleteAssetModelCompositeModelError>> DeleteAssetModelCompositeModelAsResult(DeleteAssetModelCompositeModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAssetModelCompositeModelError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetPreconditionFailedException([NotNullWhen(true)] out PreconditionFailedException? value)` [412] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -59,6 +61,7 @@ Accessor: `client.CompositeModels` · Source: `src/AmazonIotSitewise/Api/Composi
 - **Signature**: `DescribeAssetCompositeModel(DescribeAssetCompositeModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssetId`, `AssetCompositeModelId`
 - **Returns**: `DescribeAssetCompositeModelResponse`
+- **Result**: `Task<ApiResult<DescribeAssetCompositeModelResponse, DescribeAssetCompositeModelError>> DescribeAssetCompositeModelAsResult(DescribeAssetCompositeModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAssetCompositeModelError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -79,6 +82,7 @@ Accessor: `client.CompositeModels` · Source: `src/AmazonIotSitewise/Api/Composi
   - required: `AssetModelId`, `AssetModelCompositeModelId`
 - **Query params (wire ← C#)**: `assetModelVersion` ← `AssetModelVersion`
 - **Returns**: `DescribeAssetModelCompositeModelResponse`
+- **Result**: `Task<ApiResult<DescribeAssetModelCompositeModelResponse, DescribeAssetModelCompositeModelError>> DescribeAssetModelCompositeModelAsResult(DescribeAssetModelCompositeModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAssetModelCompositeModelError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -99,6 +103,7 @@ Accessor: `client.CompositeModels` · Source: `src/AmazonIotSitewise/Api/Composi
   - required: `AssetModelId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `assetModelVersion` ← `AssetModelVersion`
 - **Returns**: `ListAssetModelCompositeModelsResponse`
+- **Result**: `Task<ApiResult<ListAssetModelCompositeModelsResponse, ListAssetModelCompositeModelsError>> ListAssetModelCompositeModelsAsResult(ListAssetModelCompositeModelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAssetModelCompositeModelsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -118,6 +123,7 @@ Accessor: `client.CompositeModels` · Source: `src/AmazonIotSitewise/Api/Composi
 - **Signature**: `UpdateAssetModelCompositeModel(UpdateAssetModelCompositeModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssetModelId`, `AssetModelCompositeModelId`
 - **Returns**: `UpdateAssetModelCompositeModelResponse`
+- **Result**: `Task<ApiResult<UpdateAssetModelCompositeModelResponse, UpdateAssetModelCompositeModelError>> UpdateAssetModelCompositeModelAsResult(UpdateAssetModelCompositeModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAssetModelCompositeModelError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetPreconditionFailedException([NotNullWhen(true)] out PreconditionFailedException? value)` [412] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

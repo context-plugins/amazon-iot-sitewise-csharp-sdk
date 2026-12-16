@@ -54,6 +54,32 @@ public sealed class Actions
             cancellationToken);
 
     /// <summary>
+    /// Describe Action
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeActionResponse"/> of <see cref="DescribeActionError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves information about an action.
+    /// </remarks>
+    public Task<ApiResult<DescribeActionResponse, DescribeActionError>> DescribeActionAsResult(DescribeActionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/actions/{actionId}"),
+            [new TemplateParam("actionId", request.ActionId)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DescribeActionResponse>(),
+            DescribeActionError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Execute Action
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -81,6 +107,32 @@ public sealed class Actions
             cancellationToken);
 
     /// <summary>
+    /// Execute Action
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ExecuteActionResponse"/> of <see cref="ExecuteActionError"/> instance.</returns>
+    /// <remarks>
+    /// Executes an action on a target resource.
+    /// </remarks>
+    public Task<ApiResult<ExecuteActionResponse, ExecuteActionError>> ExecuteActionAsResult(ExecuteActionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/actions"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ExecuteActionResponse>(),
+            ExecuteActionError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Actions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -95,6 +147,39 @@ public sealed class Actions
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/actions"),
+            [],
+            [
+                new Param("targetResourceType", request.TargetResourceType),
+                new Param("targetResourceId", request.TargetResourceId),
+                new Param("nextToken", request.NextToken),
+                new Param("maxResults", request.MaxResults),
+                new Param("resolveToResourceType", request.ResolveToResourceType),
+                new Param("resolveToResourceId", request.ResolveToResourceId),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListActionsResponse>(),
+            ListActionsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Actions
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListActionsResponse"/> of <see cref="ListActionsError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves a paginated list of actions for a specific target resource.
+    /// </remarks>
+    public Task<ApiResult<ListActionsResponse, ListActionsError>> ListActionsAsResult(ListActionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/actions"),
             [],
             [

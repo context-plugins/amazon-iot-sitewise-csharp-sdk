@@ -46,8 +46,9 @@ public record ComputationModelSummary
     /// <summary>
     /// The type of the computation model.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("type")]
-    public string Type { get; } = "ANOMALY_DETECTION";
+    public string Type { get; private init; } = "ANOMALY_DETECTION";
 
     /// <summary>
     /// The model creation date, in Unix epoch time.

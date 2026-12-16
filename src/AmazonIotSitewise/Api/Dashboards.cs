@@ -56,6 +56,32 @@ public sealed class Dashboards
             cancellationToken);
 
     /// <summary>
+    /// Create Dashboard
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateDashboardResponse"/> of <see cref="CreateDashboardError"/> instance.</returns>
+    /// <remarks>
+    /// The IoT SiteWise Monitor feature will no longer be open to new customers starting November 7, 2025. If you would like to use the IoT SiteWise Monitor feature, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see IoT SiteWise Monitor availability change. Creates a dashboard in an IoT SiteWise Monitor project.
+    /// </remarks>
+    public Task<ApiResult<CreateDashboardResponse, CreateDashboardError>> CreateDashboardAsResult(CreateDashboardRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/dashboards"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateDashboardResponse>(),
+            CreateDashboardError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Dashboard
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -83,6 +109,32 @@ public sealed class Dashboards
             cancellationToken);
 
     /// <summary>
+    /// Delete Dashboard
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="DeleteDashboardError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a dashboard from IoT SiteWise Monitor.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteDashboardError>> DeleteDashboardAsResult(DeleteDashboardRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/dashboards/{dashboardId}"),
+            [new TemplateParam("dashboardId", request.DashboardId)],
+            [new Param("clientToken", request.ClientToken)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            DeleteDashboardError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Describe Dashboard
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -97,6 +149,32 @@ public sealed class Dashboards
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/dashboards/{dashboardId}"),
+            [new TemplateParam("dashboardId", request.DashboardId)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DescribeDashboardResponse>(),
+            DescribeDashboardError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Describe Dashboard
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeDashboardResponse"/> of <see cref="DescribeDashboardError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves information about a dashboard.
+    /// </remarks>
+    public Task<ApiResult<DescribeDashboardResponse, DescribeDashboardError>> DescribeDashboardAsResult(DescribeDashboardRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/dashboards/{dashboardId}"),
             [new TemplateParam("dashboardId", request.DashboardId)],
             [],
@@ -141,6 +219,36 @@ public sealed class Dashboards
             cancellationToken);
 
     /// <summary>
+    /// List Dashboards
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListDashboardsResponse"/> of <see cref="ListDashboardsError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves a paginated list of dashboards for an IoT SiteWise Monitor project.
+    /// </remarks>
+    public Task<ApiResult<ListDashboardsResponse, ListDashboardsError>> ListDashboardsAsResult(ListDashboardsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/dashboards"),
+            [],
+            [
+                new Param("projectId", request.ProjectId),
+                new Param("nextToken", request.NextToken),
+                new Param("maxResults", request.MaxResults),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListDashboardsResponse>(),
+            ListDashboardsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Dashboard
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -155,6 +263,32 @@ public sealed class Dashboards
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/dashboards/{dashboardId}"),
+            [new TemplateParam("dashboardId", request.DashboardId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            UpdateDashboardError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Dashboard
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="UpdateDashboardError"/> instance.</returns>
+    /// <remarks>
+    /// The IoT SiteWise Monitor feature will no longer be open to new customers starting November 7, 2025. If you would like to use the IoT SiteWise Monitor feature, sign up prior to that date. Existing customers can continue to use the service as normal. For more information, see IoT SiteWise Monitor availability change. Updates an IoT SiteWise Monitor dashboard.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateDashboardError>> UpdateDashboardAsResult(UpdateDashboardRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/dashboards/{dashboardId}"),
             [new TemplateParam("dashboardId", request.DashboardId)],
             [],

@@ -12,6 +12,7 @@ Accessor: `client.Executions` · Source: `src/AmazonIotSitewise/Api/Executions.c
 - **Signature**: `DescribeExecution(DescribeExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ExecutionId`
 - **Returns**: `DescribeExecutionResponse`
+- **Result**: `Task<ApiResult<DescribeExecutionResponse, DescribeExecutionError>> DescribeExecutionAsResult(DescribeExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeExecutionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Executions` · Source: `src/AmazonIotSitewise/Api/Executions.c
   - required: `WorkspaceName`, `PipelineName`, `PipelineExecutionId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `DescribePipelineExecutionResponse`
+- **Result**: `Task<ApiResult<DescribePipelineExecutionResponse, DescribePipelineExecutionError>> DescribePipelineExecutionAsResult(DescribePipelineExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribePipelineExecutionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.Executions` · Source: `src/AmazonIotSitewise/Api/Executions.c
   - required: `TargetResourceType`, `TargetResourceId`
 - **Query params (wire ← C#)**: `targetResourceType` ← `TargetResourceType`, `targetResourceId` ← `TargetResourceId`, `resolveToResourceType` ← `ResolveToResourceType`, `resolveToResourceId` ← `ResolveToResourceId`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `actionType` ← `ActionType`
 - **Returns**: `ListExecutionsResponse`
+- **Result**: `Task<ApiResult<ListExecutionsResponse, ListExecutionsError>> ListExecutionsAsResult(ListExecutionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListExecutionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -75,6 +78,7 @@ Accessor: `client.Executions` · Source: `src/AmazonIotSitewise/Api/Executions.c
   - required: `WorkspaceName`, `PipelineName`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `state` ← `State`, `startTimeAfter` ← `StartTimeAfter`, `startTimeBefore` ← `StartTimeBefore`, `endTimeAfter` ← `EndTimeAfter`, `endTimeBefore` ← `EndTimeBefore`
 - **Returns**: `ListPipelineExecutionsResponse`
+- **Result**: `Task<ApiResult<ListPipelineExecutionsResponse, ListPipelineExecutionsError>> ListPipelineExecutionsAsResult(ListPipelineExecutionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPipelineExecutionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -96,6 +100,7 @@ Accessor: `client.Executions` · Source: `src/AmazonIotSitewise/Api/Executions.c
 - **Signature**: `StartPipelineExecution(StartPipelineExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkspaceName`, `PipelineName`
 - **Returns**: `StartPipelineExecutionResponse`
+- **Result**: `Task<ApiResult<StartPipelineExecutionResponse, StartPipelineExecutionError>> StartPipelineExecutionAsResult(StartPipelineExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartPipelineExecutionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

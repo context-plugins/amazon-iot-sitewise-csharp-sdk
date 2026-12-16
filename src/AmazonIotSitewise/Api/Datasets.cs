@@ -54,6 +54,32 @@ public sealed class Datasets
             cancellationToken);
 
     /// <summary>
+    /// Create Dataset
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateDatasetResponse"/> of <see cref="CreateDatasetError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a dataset. Session and curated datasets are created in a workspace. A session dataset contains data segments of time series data, and a curated dataset curates data segments selected from source session datasets. A dataset that connects to an external datasource is created outside of a workspace.
+    /// </remarks>
+    public Task<ApiResult<CreateDatasetResponse, CreateDatasetError>> CreateDatasetAsResult(CreateDatasetRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/datasets"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateDatasetResponse>(),
+            CreateDatasetError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Dataset
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -81,6 +107,32 @@ public sealed class Datasets
             cancellationToken);
 
     /// <summary>
+    /// Delete Dataset
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeleteDatasetResponse"/> of <see cref="DeleteDatasetError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a dataset. This can't be undone. Deleting a session dataset also deletes the underlying time series data in the session. You can't delete a session dataset while a curated dataset references its data segments. First delete the curated dataset or disassociate the data segments. Deleting a curated dataset doesn't delete the underlying data in the source session datasets.
+    /// </remarks>
+    public Task<ApiResult<DeleteDatasetResponse, DeleteDatasetError>> DeleteDatasetAsResult(DeleteDatasetRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/datasets/{datasetId}"),
+            [new TemplateParam("datasetId", request.DatasetId)],
+            [new Param("workspaceName", request.WorkspaceName), new Param("clientToken", request.ClientToken)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<DeleteDatasetResponse>(),
+            DeleteDatasetError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Describe Dataset
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -95,6 +147,32 @@ public sealed class Datasets
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/datasets/{datasetId}"),
+            [new TemplateParam("datasetId", request.DatasetId)],
+            [new Param("workspaceName", request.WorkspaceName), new Param("datasetVersion", request.DatasetVersion)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DescribeDatasetResponse>(),
+            DescribeDatasetError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Describe Dataset
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeDatasetResponse"/> of <see cref="DescribeDatasetError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves information about a dataset.
+    /// </remarks>
+    public Task<ApiResult<DescribeDatasetResponse, DescribeDatasetError>> DescribeDatasetAsResult(DescribeDatasetRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/datasets/{datasetId}"),
             [new TemplateParam("datasetId", request.DatasetId)],
             [new Param("workspaceName", request.WorkspaceName), new Param("datasetVersion", request.DatasetVersion)],
@@ -141,6 +219,38 @@ public sealed class Datasets
             cancellationToken);
 
     /// <summary>
+    /// List Datasets
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListDatasetsResponse"/> of <see cref="ListDatasetsError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves a paginated list of datasets for a specific target resource.
+    /// </remarks>
+    public Task<ApiResult<ListDatasetsResponse, ListDatasetsError>> ListDatasetsAsResult(ListDatasetsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/datasets"),
+            [],
+            [
+                new Param("sourceType", request.SourceType),
+                new Param("workspaceName", request.WorkspaceName),
+                new Param("datasetType", request.DatasetType),
+                new Param("nextToken", request.NextToken),
+                new Param("maxResults", request.MaxResults),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListDatasetsResponse>(),
+            ListDatasetsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Dataset
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -155,6 +265,32 @@ public sealed class Datasets
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/datasets/{datasetId}"),
+            [new TemplateParam("datasetId", request.DatasetId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<UpdateDatasetResponse>(),
+            UpdateDatasetError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Dataset
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="UpdateDatasetResponse"/> of <see cref="UpdateDatasetError"/> instance.</returns>
+    /// <remarks>
+    /// Updates a dataset.
+    /// </remarks>
+    public Task<ApiResult<UpdateDatasetResponse, UpdateDatasetError>> UpdateDatasetAsResult(UpdateDatasetRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/datasets/{datasetId}"),
             [new TemplateParam("datasetId", request.DatasetId)],
             [],

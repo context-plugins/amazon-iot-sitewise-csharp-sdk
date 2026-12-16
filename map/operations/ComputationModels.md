@@ -11,6 +11,7 @@ Accessor: `client.ComputationModels` · Source: `src/AmazonIotSitewise/Api/Compu
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateComputationModel(CreateComputationModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateComputationModelResponse`
+- **Result**: `Task<ApiResult<CreateComputationModelResponse, CreateComputationModelError>> CreateComputationModelAsResult(CreateComputationModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateComputationModelError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.ComputationModels` · Source: `src/AmazonIotSitewise/Api/Compu
   - required: `ComputationModelId`
 - **Query params (wire ← C#)**: `clientToken` ← `ClientToken`
 - **Returns**: `DeleteComputationModelResponse`
+- **Result**: `Task<ApiResult<DeleteComputationModelResponse, DeleteComputationModelError>> DeleteComputationModelAsResult(DeleteComputationModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteComputationModelError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +57,7 @@ Accessor: `client.ComputationModels` · Source: `src/AmazonIotSitewise/Api/Compu
   - required: `ComputationModelId`
 - **Query params (wire ← C#)**: `computationModelVersion` ← `ComputationModelVersion`
 - **Returns**: `DescribeComputationModelResponse`
+- **Result**: `Task<ApiResult<DescribeComputationModelResponse, DescribeComputationModelError>> DescribeComputationModelAsResult(DescribeComputationModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeComputationModelError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,6 +76,7 @@ Accessor: `client.ComputationModels` · Source: `src/AmazonIotSitewise/Api/Compu
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListComputationModelDataBindingUsages(ListComputationModelDataBindingUsagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListComputationModelDataBindingUsagesResponse`
+- **Result**: `Task<ApiResult<ListComputationModelDataBindingUsagesResponse, ListComputationModelDataBindingUsagesError>> ListComputationModelDataBindingUsagesAsResult(ListComputationModelDataBindingUsagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListComputationModelDataBindingUsagesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -92,6 +96,7 @@ Accessor: `client.ComputationModels` · Source: `src/AmazonIotSitewise/Api/Compu
 - **Signature**: `ListComputationModels(ListComputationModelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `computationModelType` ← `ComputationModelType`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListComputationModelsResponse`
+- **Result**: `Task<ApiResult<ListComputationModelsResponse, ListComputationModelsError>> ListComputationModelsAsResult(ListComputationModelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListComputationModelsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -111,6 +116,7 @@ Accessor: `client.ComputationModels` · Source: `src/AmazonIotSitewise/Api/Compu
 - **Signature**: `UpdateComputationModel(UpdateComputationModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ComputationModelId`
 - **Returns**: `UpdateComputationModelResponse`
+- **Result**: `Task<ApiResult<UpdateComputationModelResponse, UpdateComputationModelError>> UpdateComputationModelAsResult(UpdateComputationModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateComputationModelError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

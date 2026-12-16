@@ -12,8 +12,9 @@ public record AssetRelationshipSummary
     /// <summary>
     /// The relationship type of the assets in this relationship. This value is one of the following: HIERARCHY – The assets are related through an asset hierarchy. If you specify this relationship type, this asset relationship includes the hierarchyInfo object.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("relationshipType")]
-    public string RelationshipType { get; } = "HIERARCHY";
+    public string RelationshipType { get; private init; } = "HIERARCHY";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

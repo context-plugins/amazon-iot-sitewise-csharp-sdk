@@ -33,8 +33,9 @@ public record GetCaptureDataResponse
     /// <summary>
     /// The type of the returned data.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("dataType")]
-    public string DataType { get; } = "VIDEO-MP4";
+    public string DataType { get; private init; } = "VIDEO-MP4";
 
     /// <summary>
     /// The token used to retrieve the next chunk. Absent if no more data is available.

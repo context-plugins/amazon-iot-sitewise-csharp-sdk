@@ -40,8 +40,9 @@ public record DescribeEnrichmentJobResponse
     /// <summary>
     /// The type of enrichment job, derived from the job configuration. Currently EVENT_DETECTION is the only supported type.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("jobType")]
-    public string JobType { get; } = "EVENT_DETECTION";
+    public string JobType { get; private init; } = "EVENT_DETECTION";
 
     /// <summary>
     /// Exactly one member is set.

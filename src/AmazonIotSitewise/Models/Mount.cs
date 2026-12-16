@@ -39,8 +39,9 @@ public record Mount
     /// <summary>
     /// The type of storage used for the mount.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("storageType")]
-    public string StorageType { get; } = "SHARED_STORAGE";
+    public string StorageType { get; private init; } = "SHARED_STORAGE";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

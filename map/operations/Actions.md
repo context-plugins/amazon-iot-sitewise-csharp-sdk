@@ -12,6 +12,7 @@ Accessor: `client.Actions` · Source: `src/AmazonIotSitewise/Api/Actions.cs` · 
 - **Signature**: `DescribeAction(DescribeActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ActionId`
 - **Returns**: `DescribeActionResponse`
+- **Result**: `Task<ApiResult<DescribeActionResponse, DescribeActionError>> DescribeActionAsResult(DescribeActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeActionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Actions` · Source: `src/AmazonIotSitewise/Api/Actions.cs` · 
 - **Auth**: `options.Sigv4`
 - **Signature**: `ExecuteAction(ExecuteActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ExecuteActionResponse`
+- **Result**: `Task<ApiResult<ExecuteActionResponse, ExecuteActionError>> ExecuteActionAsResult(ExecuteActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ExecuteActionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.Actions` · Source: `src/AmazonIotSitewise/Api/Actions.cs` · 
   - required: `TargetResourceType`, `TargetResourceId`
 - **Query params (wire ← C#)**: `targetResourceType` ← `TargetResourceType`, `targetResourceId` ← `TargetResourceId`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `resolveToResourceType` ← `ResolveToResourceType`, `resolveToResourceId` ← `ResolveToResourceId`
 - **Returns**: `ListActionsResponse`
+- **Result**: `Task<ApiResult<ListActionsResponse, ListActionsError>> ListActionsAsResult(ListActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListActionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

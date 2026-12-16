@@ -11,6 +11,7 @@ Accessor: `client.AssetModels` · Source: `src/AmazonIotSitewise/Api/AssetModels
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateAssetModel(CreateAssetModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateAssetModelResponse`
+- **Result**: `Task<ApiResult<CreateAssetModelResponse, CreateAssetModelError>> CreateAssetModelAsResult(CreateAssetModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateAssetModelError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.AssetModels` · Source: `src/AmazonIotSitewise/Api/AssetModels
   - required: `AssetModelId`
 - **Query params (wire ← C#)**: `clientToken` ← `ClientToken`
 - **Returns**: `DeleteAssetModelResponse`
+- **Result**: `Task<ApiResult<DeleteAssetModelResponse, DeleteAssetModelError>> DeleteAssetModelAsResult(DeleteAssetModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAssetModelError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetPreconditionFailedException([NotNullWhen(true)] out PreconditionFailedException? value)` [412] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +59,7 @@ Accessor: `client.AssetModels` · Source: `src/AmazonIotSitewise/Api/AssetModels
   - required: `AssetModelId`
 - **Query params (wire ← C#)**: `excludeProperties` ← `ExcludeProperties`, `assetModelVersion` ← `AssetModelVersion`
 - **Returns**: `DescribeAssetModelResponse`
+- **Result**: `Task<ApiResult<DescribeAssetModelResponse, DescribeAssetModelError>> DescribeAssetModelAsResult(DescribeAssetModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeAssetModelError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +80,7 @@ Accessor: `client.AssetModels` · Source: `src/AmazonIotSitewise/Api/AssetModels
   - required: `AssetModelId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `filter` ← `Filter`, `assetModelVersion` ← `AssetModelVersion`
 - **Returns**: `ListAssetModelPropertiesResponse`
+- **Result**: `Task<ApiResult<ListAssetModelPropertiesResponse, ListAssetModelPropertiesError>> ListAssetModelPropertiesAsResult(ListAssetModelPropertiesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAssetModelPropertiesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +101,7 @@ Accessor: `client.AssetModels` · Source: `src/AmazonIotSitewise/Api/AssetModels
 - **Signature**: `ListAssetModels(ListAssetModelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `assetModelTypes` ← `AssetModelTypes`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `assetModelVersion` ← `AssetModelVersion`
 - **Returns**: `ListAssetModelsResponse`
+- **Result**: `Task<ApiResult<ListAssetModelsResponse, ListAssetModelsError>> ListAssetModelsAsResult(ListAssetModelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAssetModelsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -118,6 +123,7 @@ Accessor: `client.AssetModels` · Source: `src/AmazonIotSitewise/Api/AssetModels
   - required: `InterfaceAssetModelId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListInterfaceRelationshipsResponse`
+- **Result**: `Task<ApiResult<ListInterfaceRelationshipsResponse, ListInterfaceRelationshipsError>> ListInterfaceRelationshipsAsResult(ListInterfaceRelationshipsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListInterfaceRelationshipsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -137,6 +143,7 @@ Accessor: `client.AssetModels` · Source: `src/AmazonIotSitewise/Api/AssetModels
 - **Signature**: `UpdateAssetModel(UpdateAssetModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssetModelId`
 - **Returns**: `UpdateAssetModelResponse`
+- **Result**: `Task<ApiResult<UpdateAssetModelResponse, UpdateAssetModelError>> UpdateAssetModelAsResult(UpdateAssetModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAssetModelError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictingOperationException([NotNullWhen(true)] out ConflictingOperationException? value)` [409] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [410] · `TryGetPreconditionFailedException([NotNullWhen(true)] out PreconditionFailedException? value)` [412] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

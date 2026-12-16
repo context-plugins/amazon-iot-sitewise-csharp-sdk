@@ -54,6 +54,32 @@ public sealed class ComputationModels
             cancellationToken);
 
     /// <summary>
+    /// Create Computation Model
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateComputationModelResponse"/> of <see cref="CreateComputationModelError"/> instance.</returns>
+    /// <remarks>
+    /// Create a computation model with a configuration and data binding.
+    /// </remarks>
+    public Task<ApiResult<CreateComputationModelResponse, CreateComputationModelError>> CreateComputationModelAsResult(CreateComputationModelRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/computation-models"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateComputationModelResponse>(),
+            CreateComputationModelError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Computation Model
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class ComputationModels
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/computation-models/{computationModelId}"),
+            [new TemplateParam("computationModelId", request.ComputationModelId)],
+            [new Param("clientToken", request.ClientToken)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<DeleteComputationModelResponse>(),
+            DeleteComputationModelError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Computation Model
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeleteComputationModelResponse"/> of <see cref="DeleteComputationModelError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a computation model. This action can't be undone.
+    /// </remarks>
+    public Task<ApiResult<DeleteComputationModelResponse, DeleteComputationModelError>> DeleteComputationModelAsResult(DeleteComputationModelRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/computation-models/{computationModelId}"),
             [new TemplateParam("computationModelId", request.ComputationModelId)],
             [new Param("clientToken", request.ClientToken)],
@@ -108,6 +160,32 @@ public sealed class ComputationModels
             cancellationToken);
 
     /// <summary>
+    /// Describe Computation Model
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeComputationModelResponse"/> of <see cref="DescribeComputationModelError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves information about a computation model.
+    /// </remarks>
+    public Task<ApiResult<DescribeComputationModelResponse, DescribeComputationModelError>> DescribeComputationModelAsResult(DescribeComputationModelRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/computation-models/{computationModelId}"),
+            [new TemplateParam("computationModelId", request.ComputationModelId)],
+            [new Param("computationModelVersion", request.ComputationModelVersion)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DescribeComputationModelResponse>(),
+            DescribeComputationModelError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Computation Model Data Binding Usages
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -122,6 +200,32 @@ public sealed class ComputationModels
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/computation-models/data-binding-usages"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ListComputationModelDataBindingUsagesResponse>(),
+            ListComputationModelDataBindingUsagesError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Computation Model Data Binding Usages
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListComputationModelDataBindingUsagesResponse"/> of <see cref="ListComputationModelDataBindingUsagesError"/> instance.</returns>
+    /// <remarks>
+    /// Lists all data binding usages for computation models. This allows to identify where specific data bindings are being utilized across the computation models. This track dependencies between data sources and computation models.
+    /// </remarks>
+    public Task<ApiResult<ListComputationModelDataBindingUsagesResponse, ListComputationModelDataBindingUsagesError>> ListComputationModelDataBindingUsagesAsResult(ListComputationModelDataBindingUsagesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/computation-models/data-binding-usages"),
             [],
             [],
@@ -166,6 +270,36 @@ public sealed class ComputationModels
             cancellationToken);
 
     /// <summary>
+    /// List Computation Models
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListComputationModelsResponse"/> of <see cref="ListComputationModelsError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves a paginated list of summaries of all computation models.
+    /// </remarks>
+    public Task<ApiResult<ListComputationModelsResponse, ListComputationModelsError>> ListComputationModelsAsResult(ListComputationModelsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/computation-models"),
+            [],
+            [
+                new Param("computationModelType", request.ComputationModelType),
+                new Param("nextToken", request.NextToken),
+                new Param("maxResults", request.MaxResults),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListComputationModelsResponse>(),
+            ListComputationModelsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Computation Model
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -180,6 +314,32 @@ public sealed class ComputationModels
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/computation-models/{computationModelId}"),
+            [new TemplateParam("computationModelId", request.ComputationModelId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<UpdateComputationModelResponse>(),
+            UpdateComputationModelError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Computation Model
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="UpdateComputationModelResponse"/> of <see cref="UpdateComputationModelError"/> instance.</returns>
+    /// <remarks>
+    /// Updates the computation model.
+    /// </remarks>
+    public Task<ApiResult<UpdateComputationModelResponse, UpdateComputationModelError>> UpdateComputationModelAsResult(UpdateComputationModelRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/computation-models/{computationModelId}"),
             [new TemplateParam("computationModelId", request.ComputationModelId)],
             [],

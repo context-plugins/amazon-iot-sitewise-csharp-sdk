@@ -52,6 +52,30 @@ public sealed class ConfigurationApi
             cancellationToken);
 
     /// <summary>
+    /// Describe Default Encryption Configuration
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeDefaultEncryptionConfigurationResponse"/> of <see cref="DescribeDefaultEncryptionConfigurationError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves information about the default encryption configuration for the Amazon Web Services account in the default or specified Region. For more information, see Key management in the IoT SiteWise User Guide.
+    /// </remarks>
+    public Task<ApiResult<DescribeDefaultEncryptionConfigurationResponse, DescribeDefaultEncryptionConfigurationError>> DescribeDefaultEncryptionConfigurationAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/configuration/account/encryption"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DescribeDefaultEncryptionConfigurationResponse>(),
+            DescribeDefaultEncryptionConfigurationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Describe Storage Configuration
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -64,6 +88,30 @@ public sealed class ConfigurationApi
     public Task<DescribeStorageConfigurationResponse> DescribeStorageConfiguration(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/configuration/account/storage"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DescribeStorageConfigurationResponse>(),
+            DescribeStorageConfigurationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Describe Storage Configuration
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeStorageConfigurationResponse"/> of <see cref="DescribeStorageConfigurationError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves information about the storage configuration for IoT SiteWise.
+    /// </remarks>
+    public Task<ApiResult<DescribeStorageConfigurationResponse, DescribeStorageConfigurationError>> DescribeStorageConfigurationAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/configuration/account/storage"),
             [],
             [],
@@ -104,6 +152,32 @@ public sealed class ConfigurationApi
             cancellationToken);
 
     /// <summary>
+    /// Put Default Encryption Configuration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PutDefaultEncryptionConfigurationResponse"/> of <see cref="PutDefaultEncryptionConfigurationError"/> instance.</returns>
+    /// <remarks>
+    /// Sets the default encryption configuration for the Amazon Web Services account. For more information, see Key management in the IoT SiteWise User Guide.
+    /// </remarks>
+    public Task<ApiResult<PutDefaultEncryptionConfigurationResponse, PutDefaultEncryptionConfigurationError>> PutDefaultEncryptionConfigurationAsResult(PutDefaultEncryptionConfigurationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/configuration/account/encryption"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<PutDefaultEncryptionConfigurationResponse>(),
+            PutDefaultEncryptionConfigurationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Put Storage Configuration
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -118,6 +192,32 @@ public sealed class ConfigurationApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/configuration/account/storage"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<PutStorageConfigurationResponse>(),
+            PutStorageConfigurationError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Put Storage Configuration
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PutStorageConfigurationResponse"/> of <see cref="PutStorageConfigurationError"/> instance.</returns>
+    /// <remarks>
+    /// Configures storage settings for IoT SiteWise.
+    /// </remarks>
+    public Task<ApiResult<PutStorageConfigurationResponse, PutStorageConfigurationError>> PutStorageConfigurationAsResult(PutStorageConfigurationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/configuration/account/storage"),
             [],
             [],
